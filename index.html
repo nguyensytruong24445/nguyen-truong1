@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cẩm Nang Các Loài Nấm Thế Giới | World Mycology Atlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f4ee;
+      --surface: #ffffff;
+      --surface-alt: #efece3;
+      --primary: #1f3b2c;
+      --primary-light: #2f5741;
+      --accent: #c56b38;
+      --text: #1e2420;
+      --muted: #5d665f;
+      --border: #dfd9cc;
+      --edible-bg: #e3f3e8;
+      --edible-text: #186235;
+      --medicinal-bg: #e3eef9;
+      --medicinal-text: #1b4f8c;
+      --toxic-bg: #fde8e8;
+      --toxic-text: #a61b1b;
+      --curious-bg: #f2e8fa;
+      --curious-text: #652b91;
+      --shadow: 0 10px 28px rgba(25, 40, 30, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #16291f 0%, #264735 55%, #375743 100%);
+      color: #f8f6f0;
+      padding: 3.25rem 1.5rem 2.75rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 85% 20%, rgba(197, 107, 56, 0.22) 0%, transparent 45%),
+                        radial-gradient(circle at 15% 80%, rgba(130, 185, 145, 0.16) 0%, transparent 40%);
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.2;
+      margin-bottom: 0.85rem;
+    }
+
+    header p {
+      max-width: 780px;
+      color: #d9e2dc;
+      font-size: 1rem;
+    }
+
+    .tip-banner {
+      margin-top: 1.25rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px dashed rgba(244, 192, 149, 0.6);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+      color: #f8ece0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .reset-all-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .reset-all-btn:hover {
+      background: rgba(197, 107, 56, 0.85);
+    }
+
+    .controls-section {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .controls-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.5rem;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 420px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.7rem 1rem 0.7rem 2.6rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(31, 59, 44, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.95rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover { background: var(--surface-alt); }
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    main {
+      padding: 2.25rem 1.5rem 4rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.75rem;
+      color: var(--primary);
+    }
+
+    .result-count {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .mushroom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(25, 40, 30, 0.12);
+    }
+
+    .card.drag-over {
+      border: 2px dashed var(--accent);
+      box-shadow: 0 0 0 4px rgba(197, 107, 56, 0.2);
+    }
+
+    .card-media {
+      position: relative;
+      height: 235px;
+      background: #233027;
+      overflow: hidden;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover .card-media img {
+      transform: scale(1.04);
+    }
+
+    .drop-hint {
+      position: absolute;
+      inset: 0;
+      background: rgba(31, 59, 44, 0.82);
+      color: #fff;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      z-index: 3;
+    }
+
+    .card.drag-over .drop-hint {
+      display: flex;
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+      z-index: 2;
+    }
+
+    .tag-edible { background: var(--edible-bg); color: var(--edible-text); }
+    .tag-medicinal { background: var(--medicinal-bg); color: var(--medicinal-text); }
+    .tag-toxic { background: var(--toxic-bg); color: var(--toxic-text); }
+    .tag-curious { background: var(--curious-bg); color: var(--curious-text); }
+
+    .media-actions {
+      position: absolute;
+      bottom: 0.7rem;
+      right: 0.7rem;
+      display: flex;
+      gap: 0.4rem;
+      z-index: 2;
+    }
+
+    .upload-local-btn {
+      background: rgba(20, 30, 23, 0.8);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.75rem;
+      font-family: inherit;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      transition: background 0.2s;
+    }
+
+    .upload-local-btn:hover {
+      background: rgba(197, 107, 56, 0.95);
+    }
+
+    .custom-badge {
+      position: absolute;
+      top: 0.85rem;
+      right: 0.85rem;
+      background: rgba(197, 107, 56, 0.92);
+      color: #fff;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      z-index: 2;
+    }
+
+    .card-body {
+      padding: 1.25rem 1.35rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title-vi {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .card-scientific {
+      font-style: italic;
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .lang-names {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+      margin-bottom: 1rem;
+      font-size: 0.83rem;
+    }
+
+    .lang-item span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .lang-item strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .eco-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .eco-box {
+      background: #faf9f5;
+      border: 1px solid #eae4d7;
+      border-radius: 10px;
+      padding: 0.55rem 0.7rem;
+      font-size: 0.81rem;
+    }
+
+    .eco-label {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.15rem;
+    }
+
+    .eco-val {
+      color: var(--text);
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .card-desc {
+      font-size: 0.87rem;
+      color: #454d47;
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .detail-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.45rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .detail-btn:hover { background: var(--primary-light); }
+
+    .table-section {
+      margin-top: 3.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .table-section h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .table-subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      min-width: 920px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.8rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    tr:hover td { background: #faf9f5; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 25, 19, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 20px;
+      max-width: 760px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .modal-img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+      background: #233027;
+    }
+
+    .modal-content {
+      padding: 1.6rem 1.8rem 2rem;
+    }
+
+    .modal-content h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.7rem;
+      color: var(--primary);
+    }
+
+    .modal-source {
+      margin-top: 1.2rem;
+      padding: 0.9rem 1rem;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .modal-source a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    footer {
+      background: #17271e;
+      color: #c5d1c9;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 640px) {
+      .mushroom-grid, .eco-grid, .lang-names {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="hero-badge">🍄 Bách Khoa Sinh Thái Nấm Thế Giới • Nguồn Tư Liệu Đính Kèm</div>
+      <h1>Thế Giới Các Loài Nấm Kỳ Thú &amp; Điều Kiện Sinh Trưởng</h1>
+      <p>
+        Tổng hợp thông tin chi tiết về 12 loài nấm từ bộ ảnh mẫu và 4 trang HTML đính kèm
+        (<em>Máy Sấy Ánh Dương, 24H, KhoaHoc.tv, Báo Tuổi Trẻ</em>), gồm tên Tiếng Trung, Tiếng Anh, Nhiệt độ, Đất, Ánh sáng và Nước.
+      </p>
+      <div class="tip-banner">
+        <span>💡 <strong>Mẹo gắn ảnh của bạn:</strong> Kéo-thả trực tiếp file ảnh từ máy tính vào từng thẻ nấm hoặc bấm <strong>"📷 Đổi ảnh của tôi"</strong> — trình duyệt sẽ tự lưu lại vĩnh viễn! (Hoặc đặt file vào thư mục <code>images/anh-1.jpg</code>...<code>anh-8.jpg</code>)</span>
+        <button class="reset-all-btn" id="resetAllBtn" type="button">↺ Khôi phục ảnh mặc định</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="controls-section">
+    <div class="controls-inner">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Tìm theo tên Việt, tiếng Trung, tiếng Anh hoặc tên khoa học..." />
+      </div>
+      <div class="filter-pills" id="filterPills">
+        <button class="filter-btn active" data-filter="all">Tất cả (12)</button>
+        <button class="filter-btn" data-filter="edible">Nấm Ăn &amp; Đặc Sản</button>
+        <button class="filter-btn" data-filter="medicinal">Nấm Dược Liệu</button>
+        <button class="filter-btn" data-filter="toxic">Nấm Độc Nguy Hiểm</button>
+        <button class="filter-btn" data-filter="curious">Nấm Kỳ Lạ / Phát Quang</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="section-header">
+      <h2>Thư Viện Các Loài Nấm</h2>
+      <div class="result-count" id="resultCount">Đang hiển thị 12 / 12 loài</div>
+    </div>
+
+    <div class="mushroom-grid" id="mushroomGrid"></div>
+
+    <section class="table-section">
+      <h2>Bảng So Sánh Nhanh Điều Kiện Sinh Trưởng</h2>
+      <p class="table-subtitle">Tra cứu nhanh nhiệt độ, loại đất/giá thể, ánh sáng và độ ẩm phù hợp cho từng loài nấm.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tên Loài (Việt / Khoa học)</th>
+              <th>Tiếng Trung (中文)</th>
+              <th>Tiếng Anh</th>
+              <th>Nhiệt Độ</th>
+              <th>Loại Đất / Giá Thể</th>
+              <th>Ánh Sáng Mặt Trời</th>
+              <th>Lượng Nước / Độ Ẩm</th>
+            </tr>
+          </thead>
+          <tbody id="comparisonBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="Đóng">&times;</button>
+      <img class="modal-img" id="modalImg" src="" alt="" />
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>Cẩm Nang Nấm Thế Giới</strong> — Tổng hợp từ 8 ảnh specimen &amp; 4 tệp HTML nguồn (maysayanhduong.vn, 24h.com.vn, khoahoc.tv, tuoitre.vn).</p>
+    <p style="margin-top: 0.4rem; opacity: 0.8;">⚠️ Lưu ý an toàn: Tuyệt đối không hái và ăn nấm dại ngoài tự nhiên khi chưa có chuyên gia định danh chính xác.</p>
+  </footer>
+
+  <input type="file" id="hiddenFileInput" accept="image/*" style="display:none" />
+
+  <script>
+    const STORAGE_KEY = "world_mushroom_custom_images_v1";
+
+    function loadSavedImages() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveImageToStorage(id, dataUrl) {
+      const map = loadSavedImages();
+      map[id] = dataUrl;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+      } catch (err) {
+        alert("Bộ nhớ trình duyệt gần đầy, ảnh chỉ hiển thị tạm trong phiên này.");
+      }
+    }
+
+    function removeImageFromStorage(id) {
+      const map = loadSavedImages();
+      delete map[id];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+    }
+
+    function compressImageFile(file, callback) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 850;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          callback(canvas.toDataURL("image/jpeg", 0.84));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function createFallbackSvg(title, color1, color2) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${color1}"/><stop offset="100%" stop-color="${color2}"/></linearGradient></defs>
+        <rect width="800" height="500" fill="url(#g)"/>
+        <g transform="translate(400,235)" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="5">
+          <path d="M-110,15 C-110,-85 110,-85 110,15 Z" fill="rgba(255,255,255,0.16)"/>
+          <path d="M-24,15 L-28,125 C-28,140 28,140 28,125 L24,15" fill="rgba(255,255,255,0.1)"/>
+        </g>
+        <text x="400" y="420" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="24" font-weight="bold">${title}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    const mushrooms = [
+      {
+        id: 1,
+        viName: "Nấm Hoàng Đế (Nấm Trứng Vàng)",
+        scientific: "Amanita caesarea",
+        zhName: "橙蓋鵝膏 / 凱撒蘑菇 (Chénggài égāo)",
+        enName: "Caesar's Mushroom",
+        category: "edible",
+        tagLabel: "Ăn được • Quý hiếm",
+        tagClass: "tag-edible",
+        sourceLabel: "Ảnh đính kèm #1",
+        sourceUrl: "",
+        localPath: "images/anh-1.jpg",
+        image: "https://upload.wikimedia.org/wikipedia/commons/a/a7/AMANITA_CAESAREA_%28Scop.%29_Pers._%289146543780%29.jpg",
+        fallbackColors: ["#9e5518", "#3e2b16"],
+        temperature: "18°C – 26°C (ấm áp cuối hè đến thu)",
+        soil: "Đất rừng thoát nước tốt, hơi chua đến trung tính (pH 5.5–6.8), nhiều lá mục và cộng sinh rễ sồi, dẻ, thông.",
+        sunlight: "Ánh sáng tán xạ nhẹ dưới tán cây rừng (bán râm, 20%–40% nắng nhẹ).",
+        water: "Độ ẩm đất trung bình khá, cần mưa rào ấm xen kẽ nắng; độ ẩm không khí 70%–85%, không chịu úng.",
+        description: "Loài nấm cộng sinh nổi tiếng từ thời La Mã cổ đại với mũ nấm màu cam vàng rực rỡ có khía ở mép mũ, cuống màu vàng tươi. Lưu ý: dễ bị nhầm với các loài Amanita độc nếu không kiểm tra kỹ bao gốc và vòng nấm."
+      },
+      {
+        id: 2,
+        viName: "Nấm Cục Đen (Nấm Truffle Đen)",
+        scientific: "Tuber melanosporum",
+        zhName: "黑松露 / 佩里戈爾黑松露 (Hēi sōnglù)",
+        enName: "Black Périgord Truffle",
+        category: "edible",
+        tagLabel: "Đặc sản thượng hạng",
+        tagClass: "tag-edible",
+        sourceLabel: "Ảnh đính kèm #2",
+        sourceUrl: "",
+        localPath: "images/anh-2.jpg",
+        image: "https://upload.wikimedia.org/wikipedia/commons/2/26/Truffe_nature.JPG",
+        fallbackColors: ["#2d2926", "#141210"],
+        temperature: "Mùa hè 20°C–28°C; cần mùa đông lạnh 5°C–15°C để chín quả thể",
+        soil: "Đất đá vôi tơi xốp, thoáng khí, giàu canxi, tính kiềm nhẹ (pH 7.5–8.3), cộng sinh rễ cây sồi và cây phỉ.",
+        sunlight: "Cây chủ cần ánh nắng dồi dào (60%–80% nắng) để nuôi rễ; quả thể nấm mọc ngầm hoàn toàn dưới đất (sâu 5–30 cm).",
+        water: "Độ ẩm đất ổn định vừa phải (tưới bổ sung khi hạn hán mùa hè), tuyệt đối tránh ngập úng làm thối nấm.",
+        description: "Được mệnh danh là 'kim cương đen' của ẩm thực thế giới. Quả thể phát triển ngầm dưới lòng đất, lớp vỏ đen sần sùi hình chóp đa giác, ruột có vân trắng cẩm thạch và tỏa hương thơm nồng nàn đặc trưng."
+      },
+      {
+        id: 3,
+        viName: "Nấm Phát Quang (Nấm Huỳnh Quang)",
+        scientific: "Mycena chlorophos",
+        zhName: "發光小菇 / 螢光小菇 (Fāguāng xiǎogū)",
+        enName: "Glowing Mycena / Bioluminescent Fungus",
+        category: "curious",
+        tagLabel: "Phát quang sinh học",
+        tagClass: "tag-curious",
+        sourceLabel: "Ảnh đính kèm #3",
+        sourceUrl: "",
+        localPath: "images/anh-3.jpg",
+        image: "https://upload.wikimedia.org/wikipedia/commons/0/01/Mycena_chlorophos.jpg",
+        fallbackColors: ["#0d3b1e", "#07170d"],
+        temperature: "20°C – 28°C (nhiệt đới & cận nhiệt đới ẩm)",
+        soil: "Gỗ mục, vỏ cây ẩm, thân tre nứa phân hủy hoặc mùn thực vật giàu chất hữu cơ (pH 5.5–6.5).",
+        sunlight: "Bóng râm dày, tránh ánh nắng trực tiếp; phát sáng xanh lục rõ rệt nhất vào ban đêm hoặc nơi tối.",
+        water: "Độ ẩm không khí rất cao (85%–95%), xuất hiện rộ sau những cơn mưa mùa hè ẩm ướt.",
+        description: "Loài nấm nhỏ bé kỳ diệu phát ra ánh sáng xanh lục nhờ phản ứng enzyme luciferin–luciferase. Quả thể chỉ tồn tại ngắn ngủi vài ngày và sáng mạnh nhất khi vừa trưởng thành trong rừng tre, rừng ẩm nhiệt đới."
+      },
+      {
+        id: 4,
+        viName: "Nấm Nhầy Tím Lấp Lánh",
+        scientific: "Elaeomyxa cerifera",
+        zhName: "蠟質油黏菌 / 紫晶黏菌 (Làzhì yóu niánjūn)",
+        enName: "Iridescent Slime Mold / Amethyst Mushroom",
+        category: "curious",
+        tagLabel: "Kỳ lạ • Nấm nhầy",
+        tagClass: "tag-curious",
+        sourceLabel: "Ảnh đính kèm #4",
+        sourceUrl: "",
+        localPath: "images/anh-4.jpg",
+        image: "https://upload.wikimedia.org/wikipedia/commons/f/f5/Elaeomyxa_cerifera.jpg",
+        fallbackColors: ["#4d277a", "#1c2833"],
+        temperature: "10°C – 18°C (rừng ôn đới mát ẩm như Tasmania)",
+        soil: "Thân gỗ mục phủ rêu dày, vỏ cây ẩm mục nát ở tầng đáy rừng nguyên sinh.",
+        sunlight: "Râm mát hoàn toàn dưới tán rừng rậm (tránh nắng gắt làm khô màng nhầy).",
+        water: "Độ ẩm rất cao (85%–98%), bề mặt giá thể luôn ẩm ướt sương mù hoặc mưa dầm.",
+        description: "Thường được gọi vui là 'nấm thạch anh tím' hay 'quả cầu disco của tự nhiên'. Thực chất đây là một loài nấm nhầy (Myxomycete) siêu nhỏ; khi túi bào tử nứt ra, lớp sáp và màng bao tạo hiệu ứng ánh kim tím xanh lấp lánh như dải ngân hà."
+      },
+      {
+        id: 5,
+        viName: "Nấm Mực Chim Ác Là",
+        scientific: "Coprinopsis picacea",
+        zhName: "喜鵲擬鬼傘 / 斑紋鬼傘 (Xǐquè nǐ guǐsǎn)",
+        enName: "Magpie Inkcap",
+        category: "toxic",
+        tagLabel: "Có độc • Gây rối loạn tiêu hóa",
+        tagClass: "tag-toxic",
+        sourceLabel: "Ảnh đính kèm #5",
+        sourceUrl: "",
+        localPath: "images/anh-5.jpg",
+        image: "https://upload.wikimedia.org/wikipedia/commons/e/eb/Coprinopsis_picacea_12184.jpg",
+        fallbackColors: ["#3b3d3a", "#181917"],
+        temperature: "15°C – 21°C (mát mẻ vào mùa thu)",
+        soil: "Đất rừng lá rộng giàu mùn lá mục, đất hơi kiềm hoặc đất đá vôi (calcareous soil) dưới tán dẻ gai (beech) và sồi.",
+        sunlight: "Bán râm đến râm mát dưới tán cây; nắng chiếu trực tiếp sẽ làm mũ nấm nhanh khô và tan rã.",
+        water: "Độ ẩm trung bình cao (60%–80%), cần đất ẩm tơi xốp sau mưa thu.",
+        description: "Nổi bật với mũ nấm hình chuông màu nâu đen phủ các mảng vảy trắng như bộ lông chim ác là. Nấm có mùi khó chịu nhẹ, vòng đời rất ngắn và khi già sẽ tự thủy phân thành chất lỏng đen như mực. Loài này có độc tính gây rối loạn tiêu hóa."
+      },
+      {
+        id: 6,
+        viName: "Nấm Hỏa Diệm (Nấm San Hô Đỏ Độc)",
+        scientific: "Trichoderma cornu-damae (Podostroma cornu-damae)",
+        zhName: "火焰茸 / 鹿角肉座殼菌 (Huǒyàn róng)",
+        enName: "Poison Fire Coral",
+        category: "toxic",
+        tagLabel: "Cực độc • Chết người",
+        tagClass: "tag-toxic",
+        sourceLabel: "Ảnh đính kèm #6",
+        sourceUrl: "",
+        localPath: "images/anh-6.jpg",
+        image: "https://upload.wikimedia.org/wikipedia/commons/0/0e/Podostroma_cornu-damae.jpg",
+        fallbackColors: ["#9c221b", "#3d1210"],
+        temperature: "22°C – 28°C (nóng ẩm mùa hè – đầu thu)",
+        soil: "Đất mùn ẩm ven rễ cây sồi, cây dẻ đang suy yếu hoặc gỗ mục chôn vùi trong đất (pH 5.0–6.5).",
+        sunlight: "Râm mát nhiều (10%–25% ánh sáng lọc qua tán rừng).",
+        water: "Độ ẩm cao (80%–90%), phát triển mạnh trong thời tiết oi nóng và mưa nhiều.",
+        description: "Một trong những loài nấm độc nguy hiểm nhất thế giới chứa độc tố trichothecene. Ăn phải gây suy đa tạng, tổn thương não, thậm chí nhựa nấm có thể gây kích ứng, bong tróc da khi chạm trực tiếp."
+      },
+      {
+        id: 7,
+        viName: "Nấm Vân Chi",
+        scientific: "Trametes versicolor",
+        zhName: "雲芝 / 彩絨栓菌 (Yúnzhī)",
+        enName: "Turkey Tail Mushroom",
+        category: "medicinal",
+        tagLabel: "Nấm dược liệu quý",
+        tagClass: "tag-medicinal",
+        sourceLabel: "HTML #1 • Máy Sấy Ánh Dương",
+        sourceUrl: "https://maysayanhduong.vn/news/tin-tuc/nhung-loai-nam-duoc-lieu-tot-cho-suc-khoe-nhieu-nguoi-khong-biet-324.html",
+        image: "https://media-cdn-v2.laodong.vn/Storage/NewsPortal/2021/7/29/936253/Van-Chi.jpeg",
+        fallbackImage: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbcIYIY18AwVNLuJKxGJ-iOSCx4BA1v7ZAuE7GJU7CGQ&s",
+        fallbackColors: ["#7d5a3c", "#302318"],
+        temperature: "15°C – 28°C (tối ưu nuôi trồng ở ~25°C)",
+        soil: "Không mọc từ đất thuần mà là nấm hoại sinh trên thân gỗ cứng mục, gốc cây chết hoặc mùn cưa gỗ (pH 5.5–6.5).",
+        sunlight: "Ánh sáng khuếch tán nhẹ trong rừng hoặc nhà nấm (15%–35% ánh sáng gián tiếp).",
+        water: "Độ ẩm không khí 75%–85%, giá thể gỗ cần giữ ẩm đều nhưng thoáng khí.",
+        description: "Theo tài liệu từ Máy Sấy Ánh Dương, Vân Chi là nấm dược liệu nổi tiếng với các vòng màu đồng tâm giống đuôi gà tây. Giàu polysaccharopeptide (PSP, PSK) giúp tăng cường hệ miễn dịch, thanh nhiệt giải độc và hỗ trợ bảo vệ gan."
+      },
+      {
+        id: 8,
+        viName: "Nấm Trúc Sanh (Nấm Nữ Hoàng / Tâm Trúc)",
+        scientific: "Phallus indusiatus",
+        zhName: "竹蓀 / 長裙竹蓀 (Zhúsūn)",
+        enName: "Veiled Lady / Bamboo Fungus",
+        category: "edible",
+        tagLabel: "Đặc sản quý • Đẹp như cổ tích",
+        tagClass: "tag-edible",
+        sourceLabel: "HTML #2 • Báo 24H",
+        sourceUrl: "https://www.24h.com.vn/am-thuc/thap-dai-dac-san-nam-dep-nhu-co-tich-lai-ngon-bo-quy-nhat-dat-viet-c460a1100386.html",
+        image: "https://cdn.24h.com.vn/upload/4-2019/images/2019-11-16/1573878408-thap-dai-dac-san-nam-quy-hiem-nhat-dat-viet-vne-mushroom-3646-1446349504-1573659187-width500height300.jpg",
+        fallbackImage: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7uvtAB5E_RVC9_lqGRlgyN8DjHxpkT1ARI8sy4G7aeQ&s",
+        fallbackColors: ["#687857", "#2d3625"],
+        temperature: "20°C – 28°C (ưa khí hậu ấm ẩm)",
+        soil: "Đất tơi xốp giàu mùn hữu cơ, xác bã lá tre và rễ tre nứa mục (pH 5.5–6.5).",
+        sunlight: "Râm mát (10%–30% ánh sáng tán xạ dưới rừng tre hoặc giàn che).",
+        water: "Nhu cầu nước cao; độ ẩm giá thể ~65%–70% và độ ẩm không khí 80%–90% để lưới váy bung nở hoàn chỉnh.",
+        description: "Được 24H xếp vào nhóm thập đại đặc sản nấm đẹp như cổ tích. Khi trưởng thành, nấm bung ra chiếc váy lưới trắng muốt tinh xảo như mạng che mặt cô dâu. Khi sơ chế bỏ phần mũ nhớt đen và bao gốc, thân lưới ăn rất giòn và ngọt thanh."
+      },
+      {
+        id: 9,
+        viName: "Nấm Vàng Lông Gai",
+        scientific: "Cyptotrama asprata",
+        zhName: "金黃鱗蓋傘 (Jīnhuáng língài sǎn)",
+        enName: "Golden-scruffy Collybia / Spiny Woodknight",
+        category: "curious",
+        tagLabel: "Không ăn được • Thẩm mỹ cao",
+        tagClass: "tag-curious",
+        sourceLabel: "Ảnh đính kèm #7",
+        sourceUrl: "",
+        localPath: "images/anh-7.jpg",
+        image: "https://upload.wikimedia.org/wikipedia/commons/5/5d/Cyptotrama_asprata.jpg",
+        fallbackColors: ["#c48a10", "#45371a"],
+        temperature: "18°C – 27°C (rừng nhiệt đới & cận nhiệt đới)",
+        soil: "Hoại sinh trên cành cây khô, gỗ mục (cả cây lá rộng lẫn cây lá kim) trong rừng ẩm.",
+        sunlight: "Bóng râm dưới tán rừng, ánh sáng gián tiếp nhẹ.",
+        water: "Độ ẩm cao (75%–90%), mọc rải rác trên gỗ thấm nước mưa.",
+        description: "Loài nấm nhỏ xinh như viên ngọc vàng giữa rừng sâu, đường kính mũ 1–3 cm, toàn thân vàng rực với bề mặt mũ phủ dày các búi sợi nhỏ trông giống gai mềm. Phiến nấm bên dưới màu trắng nổi bật."
+      },
+      {
+        id: 10,
+        viName: "Nấm Não Giả (Nấm Mũ Nhăn Độc)",
+        scientific: "Gyromitra esculenta",
+        zhName: "鹿花菌 (Lùhuā jūn)",
+        enName: "False Morel / Brain Mushroom",
+        category: "toxic",
+        tagLabel: "Độc tính cao • Gây tử vong nếu ăn sống",
+        tagClass: "tag-toxic",
+        sourceLabel: "HTML #3 • KhoaHoc.tv",
+        sourceUrl: "https://khoahoc.tv/nhung-loai-nam-ky-la-nhat-the-gioi-53361",
+        image: "https://i.khoahoc.tv/photos/image/2014/04/25/mushroom.jpg",
+        fallbackImage: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQZiCs--5eWqPBt7t6OAI2B9g5EOKEQukfpYWzFLBdHw&s",
+        fallbackColors: ["#7d3c23", "#2b1912"],
+        temperature: "10°C – 18°C (mát lạnh đầu mùa xuân)",
+        soil: "Đất cát hơi chua, đất rừng lá kim (đặc biệt dưới gốc cây thông) hoặc vùng đất mới xáo trộn.",
+        sunlight: "Ánh sáng bán phần đến nắng nhẹ đầu xuân qua tán thông thưa (30%–50%).",
+        water: "Độ ẩm vừa phải (65%–75%), thường mọc sau đợt tan tuyết hoặc mưa xuân.",
+        description: "Theo KhoaHoc.tv, nấm có hình dạng nhăn nheo màu nâu đỏ giống bộ não người. Nấm chứa độc tố gyromitrin cực độc cho gan và thần kinh — khuyến cáo tuyệt đối không sử dụng."
+      },
+      {
+        id: 11,
+        viName: "Nấm Bạch Ngọc (Ngọc Châm Trắng)",
+        scientific: "Hypsizygus tessellatus (White Shimeji)",
+        zhName: "白玉菇 / 真姬菇（白色種） (Báiyùgū)",
+        enName: "White Beech Mushroom / Bunapi-shimeji",
+        category: "edible",
+        tagLabel: "Ăn được • Phổ biến",
+        tagClass: "tag-edible",
+        sourceLabel: "Ảnh đính kèm #8",
+        sourceUrl: "",
+        localPath: "images/anh-8.jpg",
+        image: "https://upload.wikimedia.org/wikipedia/commons/1/11/Hypsizygus_tessellatus-389421.jpg",
+        fallbackColors: ["#7a776f", "#2c2b28"],
+        temperature: "13°C – 18°C (ra quả thể); 22°C – 25°C (nuôi tơ)",
+        soil: "Giá thể mùn cưa gỗ cứng, lõi ngô, cám gạo và chất hữu cơ thanh trùng (pH 5.5–6.5).",
+        sunlight: "Ánh sáng yếu đến gián tiếp (50–200 lux trong phòng trồng), tránh nắng trực tiếp.",
+        water: "Độ ẩm không khí cao (85%–92%) và độ ẩm cơ chất 62%–65% để thân trắng mập, giòn ngọt.",
+        description: "Mọc thành từng cụm dày đặc với thân trắng muốt thuôn dài và mũ nấm hình bán cầu tròn mịn. Thịt nấm dai giòn, vị ngọt dịu thanh mát, rất giàu chất xơ và vitamin nhóm B."
+      },
+      {
+        id: 12,
+        viName: "Nấm Độc Đỏ (Nấm Ruồi / Tán Đỏ Chấm Trắng)",
+        scientific: "Amanita muscaria",
+        zhName: "毒蠅傘 (Dú yíng sǎn)",
+        enName: "Fly Agaric",
+        category: "toxic",
+        tagLabel: "Cực độc • Gây ảo giác & ngộ độc thần kinh",
+        tagClass: "tag-toxic",
+        sourceLabel: "HTML #4 • Báo Tuổi Trẻ",
+        sourceUrl: "https://tuoitre.vn/nld/nhung-loai-nam-nhin-la-me-nhung-cuc-doc-196250324161325214.htm",
+        image: "https://cdn2.tuoitre.vn/nld/291774122806476800/2025/3/24/cach-nhan-biet-nam-doc-cac-loai-nam-doc-va-cac-loai-nam-an-duoc-1-800x500-1742806859955-174280686016857349527.jpg",
+        fallbackImage: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQm62E-YlnzeAdp3e9Aeri5eCyv40nREOhsmicscYuZmw&s",
+        fallbackColors: ["#b52822", "#3a1b18"],
+        temperature: "10°C – 20°C (ôn đới mát mẻ vào mùa thu)",
+        soil: "Đất rừng chua hoặc đất cát pha thoát nước tốt, cộng sinh rễ cây bạch dương, thông, vân sam (pH 4.5–6.0).",
+        sunlight: "Nắng nhẹ xuyên tán lá rừng thưa hoặc bìa rừng (30%–50%).",
+        water: "Độ ẩm đất và không khí 70%–85%, mọc nhiều sau những đợt mưa thu se lạnh.",
+        description: "Theo Báo Tuổi Trẻ, đây là loài nấm biểu tượng trong truyện cổ tích với mũ đỏ rực điểm các đốm mụn trắng. Tuy đẹp mắt nhưng chứa axit ibotenic và muscimol gây buồn nôn, co giật, ảo giác mạnh và có thể nguy hiểm tính mạng."
+      }
+    ];
+
+    const gridEl = document.getElementById("mushroomGrid");
+    const tableBodyEl = document.getElementById("comparisonBody");
+    const searchInput = document.getElementById("searchInput");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const resultCountEl = document.getElementById("resultCount");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalClose = document.getElementById("modalClose");
+    const modalImg = document.getElementById("modalImg");
+    const modalContent = document.getElementById("modalContent");
+    const hiddenFileInput = document.getElementById("hiddenFileInput");
+    const resetAllBtn = document.getElementById("resetAllBtn");
+
+    let currentFilter = "all";
+    let currentSearch = "";
+    let uploadingMushroomId = null;
+
+    function getInitialImageSrc(item) {
+      const saved = loadSavedImages();
+      if (saved[item.id]) return { src: saved[item.id], isCustom: true, stage: "custom" };
+      if (item.localPath) return { src: item.localPath, isCustom: false, stage: "local" };
+      return { src: item.image, isCustom: false, stage: "online" };
+    }
+
+    function handleImageError(imgEl, item) {
+      const stage = imgEl.dataset.stage || "local";
+      if (stage === "local" && item.image) {
+        imgEl.dataset.stage = "online";
+        imgEl.src = item.image;
+        return;
+      }
+      if (stage === "online" && item.fallbackImage) {
+        imgEl.dataset.stage = "fallback";
+        imgEl.src = item.fallbackImage;
+        return;
+      }
+      imgEl.onerror = null;
+      imgEl.src = createFallbackSvg(item.viName, item.fallbackColors[0], item.fallbackColors[1]);
+    }
+
+    function applyUserFileToCard(id, file) {
+      if (!file || !file.type.startsWith("image/")) return;
+      compressImageFile(file, (dataUrl) => {
+        saveImageToStorage(id, dataUrl);
+        applyFilters();
+      });
+    }
+
+    function renderCards(list) {
+      gridEl.innerHTML = "";
+      resultCountEl.textContent = `Đang hiển thị ${list.length} / ${mushrooms.length} loài`;
+
+      if (list.length === 0) {
+        gridEl.innerHTML = `<p style="grid-column: 1/-1; text-align:center; padding: 2.5rem; color: var(--muted);">Không tìm thấy loài nấm nào phù hợp.</p>`;
+        return;
+      }
+
+      list.forEach((item) => {
+        const imgInfo = getInitialImageSrc(item);
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-media">
+            <div class="drop-hint">Thả ảnh của bạn vào đây để thay thế cho<br>"${item.viName}"</div>
+            <img src="${imgInfo.src}" data-stage="${imgInfo.stage}" alt="${item.viName}" loading="lazy" />
+            <span class="card-tag ${item.tagClass}">${item.tagLabel}</span>
+            ${imgInfo.isCustom ? '<span class="custom-badge">Ảnh của bạn ✓</span>' : ''}
+            <div class="media-actions">
+              ${imgInfo.isCustom ? '<button class="upload-local-btn reset-one-btn" type="button" title="Xóa ảnh đã chọn">↺</button>' : ''}
+              <button class="upload-local-btn pick-btn" type="button">📷 Đổi ảnh của tôi</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title-vi">${item.viName}</h3>
+            <div class="card-scientific">${item.scientific}</div>
+
+            <div class="lang-names">
+              <div class="lang-item">
+                <span>Tiếng Trung (中文)</span>
+                <strong>${item.zhName}</strong>
+              </div>
+              <div class="lang-item">
+                <span>Tiếng Anh (English)</span>
+                <strong>${item.enName}</strong>
+              </div>
+            </div>
+
+            <div class="eco-grid">
+              <div class="eco-box">
+                <div class="eco-label">🌡️ Nhiệt độ</div>
+                <div class="eco-val">${item.temperature}</div>
+              </div>
+              <div class="eco-box">
+                <div class="eco-label">💧 Nước &amp; Độ ẩm</div>
+                <div class="eco-val">${item.water}</div>
+              </div>
+              <div class="eco-box">
+                <div class="eco-label">🪨 Loại đất / Giá thể</div>
+                <div class="eco-val">${item.soil}</div>
+              </div>
+              <div class="eco-box">
+                <div class="eco-label">☀️ Ánh sáng mặt trời</div>
+                <div class="eco-val">${item.sunlight}</div>
+              </div>
+            </div>
+
+            <p class="card-desc">${item.description}</p>
+
+            <div class="card-footer">
+              <span>${item.sourceLabel}</span>
+              <button class="detail-btn" type="button">Xem chi tiết</button>
+            </div>
+          </div>
+        `;
+
+        const imgEl = card.querySelector("img");
+        imgEl.addEventListener("error", () => handleImageError(imgEl, item));
+
+        card.querySelector(".detail-btn").addEventListener("click", () => openModal(item));
+        card.querySelector(".pick-btn").addEventListener("click", () => {
+          uploadingMushroomId = item.id;
+          hiddenFileInput.click();
+        });
+
+        const resetOneBtn = card.querySelector(".reset-one-btn");
+        if (resetOneBtn) {
+          resetOneBtn.addEventListener("click", () => {
+            removeImageFromStorage(item.id);
+            applyFilters();
+          });
+        }
+
+        // Hỗ trợ kéo thả file ảnh trực tiếp vào từng thẻ
+        card.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          card.classList.add("drag-over");
+        });
+        card.addEventListener("dragleave", () => card.classList.remove("drag-over"));
+        card.addEventListener("drop", (e) => {
+          e.preventDefault();
+          card.classList.remove("drag-over");
+          const file = e.dataTransfer.files[0];
+          applyUserFileToCard(item.id, file);
+        });
+
+        gridEl.appendChild(card);
+      });
+    }
+
+    function renderTable(list) {
+      tableBodyEl.innerHTML = "";
+      list.forEach((item) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${item.viName}</strong><br><em style="color:var(--muted); font-size:0.8rem;">${item.scientific}</em></td>
+          <td>${item.zhName}</td>
+          <td>${item.enName}</td>
+          <td>${item.temperature}</td>
+          <td>${item.soil}</td>
+          <td>${item.sunlight}</td>
+          <td>${item.water}</td>
+        `;
+        tableBodyEl.appendChild(tr);
+      });
+    }
+
+    function openModal(item) {
+      const imgInfo = getInitialImageSrc(item);
+      modalImg.dataset.stage = imgInfo.stage;
+      modalImg.src = imgInfo.src;
+      modalImg.alt = item.viName;
+      modalImg.onerror = () => handleImageError(modalImg, item);
+
+      const sourceHtml = item.sourceUrl
+        ? `Nguồn: <strong>${item.sourceLabel}</strong> — <a href="${item.sourceUrl}" target="_blank" rel="noopener">Mở bài viết gốc</a>`
+        : `Nguồn: <strong>${item.sourceLabel}</strong>`;
+
+      modalContent.innerHTML = `
+        <span class="card-tag ${item.tagClass}" style="position:static; display:inline-block; margin-bottom:0.65rem;">${item.tagLabel}</span>
+        <h3>${item.viName}</h3>
+        <div class="card-scientific" style="margin-bottom:1rem;">Tên khoa học: ${item.scientific}</div>
+
+        <div class="lang-names">
+          <div class="lang-item">
+            <span>Tên Tiếng Trung (中文)</span>
+            <strong>${item.zhName}</strong>
+          </div>
+          <div class="lang-item">
+            <span>Tên Tiếng Anh (English)</span>
+            <strong>${item.enName}</strong>
+          </div>
+        </div>
+
+        <div class="eco-grid" style="margin-bottom:1.1rem;">
+          <div class="eco-box">
+            <div class="eco-label">🌡️ Nhiệt độ thích hợp</div>
+            <div class="eco-val">${item.temperature}</div>
+          </div>
+          <div class="eco-box">
+            <div class="eco-label">💧 Lượng nước &amp; Độ ẩm</div>
+            <div class="eco-val">${item.water}</div>
+          </div>
+          <div class="eco-box">
+            <div class="eco-label">🪨 Loại đất / Giá thể</div>
+            <div class="eco-val">${item.soil}</div>
+          </div>
+          <div class="eco-box">
+            <div class="eco-label">☀️ Lượng ánh sáng mặt trời</div>
+            <div class="eco-val">${item.sunlight}</div>
+          </div>
+        </div>
+
+        <p style="font-size:0.95rem; color:var(--text);">${item.description}</p>
+        <div class="modal-source">${sourceHtml}</div>
+      `;
+
+      modalBackdrop.classList.add("open");
+    }
+
+    function applyFilters() {
+      const q = currentSearch.trim().toLowerCase();
+      const filtered = mushrooms.filter((item) => {
+        const matchCategory = currentFilter === "all" || item.category === currentFilter;
+        const matchQuery =
+          !q ||
+          item.viName.toLowerCase().includes(q) ||
+          item.scientific.toLowerCase().includes(q) ||
+          item.zhName.toLowerCase().includes(q) ||
+          item.enName.toLowerCase().includes(q) ||
+          item.soil.toLowerCase().includes(q);
+        return matchCategory && matchQuery;
+      });
+      renderCards(filtered);
+      renderTable(filtered);
+    }
+
+    searchInput.addEventListener("input", (e) => {
+      currentSearch = e.target.value;
+      applyFilters();
+    });
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        applyFilters();
+      });
+    });
+
+    modalClose.addEventListener("click", () => modalBackdrop.classList.remove("open"));
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+    });
+
+    hiddenFileInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (file && uploadingMushroomId !== null) {
+        applyUserFileToCard(uploadingMushroomId, file);
+      }
+      uploadingMushroomId = null;
+      hiddenFileInput.value = "";
+    });
+
+    resetAllBtn.addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      applyFilters();
+    });
+
+    applyFilters();
+  </script>
+</body>
+</html>
