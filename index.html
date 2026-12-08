@@ -212,7 +212,7 @@
       align-items: flex-end;
       flex-wrap: wrap;
       gap: 1rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1rem;
     }
 
     .section-header h2 {
@@ -224,6 +224,93 @@
     .result-count {
       font-size: 0.9rem;
       color: var(--muted);
+    }
+
+    /* === THANH ĐIỀU KHIỂN MÙA & THỜI GIAN TƯỚI === */
+    .ws-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      margin-bottom: 1.5rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: 14px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.08);
+    }
+
+    .ws-tb-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .ws-tb-auto {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #0f766e;
+      cursor: pointer;
+    }
+
+    .ws-tb-auto input {
+      width: 16px;
+      height: 16px;
+      accent-color: #0d9488;
+      cursor: pointer;
+    }
+
+    .ws-tb-season {
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .ws-tb-season.active {
+      background: #0d9488;
+      color: #ffffff;
+      border-color: #0d9488;
+    }
+
+    .ws-tb-season:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .ws-tb-time {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #115e59;
+      flex-wrap: wrap;
+    }
+
+    .ws-tb-time input[type="range"] {
+      width: 150px;
+      accent-color: #0d9488;
+      cursor: pointer;
+    }
+
+    .ws-tb-hint {
+      width: 100%;
+      font-size: 0.8rem;
+      color: #0f766e;
+      padding-top: 0.35rem;
+      border-top: 1px dashed #99f6e4;
     }
 
     .mushroom-grid {
@@ -345,6 +432,120 @@
       font-size: 0.72rem;
       font-weight: 600;
       z-index: 2;
+    }
+
+    /* === THANH TƯỚI NƯỚC GẮN SÁT CẠNH DƯỚI CỦA ẢNH === */
+    .ws-card-water-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.9rem;
+      background: linear-gradient(90deg, #163024, #1e4635);
+      color: #f0fdfa;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+
+    .ws-hum-group {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .ws-mini-track {
+      width: 48px;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .ws-mini-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #2dd4bf);
+      transition: width 0.3s ease;
+    }
+
+    .ws-strip-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .ws-quick-water-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 0.38rem 0.72rem;
+      background: #0d9488;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .ws-quick-water-btn:hover:not(:disabled) {
+      background: #14b8a6;
+    }
+
+    .ws-quick-water-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .ws-quick-water-btn:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    .ws-quick-water-btn.is-full {
+      background: #0f766e;
+    }
+
+    .ws-quick-dry-btn {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      padding: 0.36rem 0.5rem;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fde68a;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .ws-quick-dry-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Hiệu ứng mưa giọt nước rơi trực tiếp lên ảnh nấm */
+    .ws-photo-rain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 4;
+    }
+
+    .ws-raindrop {
+      position: absolute;
+      top: -14px;
+      width: 6px;
+      height: 13px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      background: rgba(56, 189, 248, 0.9);
+      box-shadow: 0 0 6px rgba(56, 189, 248, 0.65);
+      animation: wsPhotoFall 0.65s linear forwards;
+    }
+
+    @keyframes wsPhotoFall {
+      to {
+        transform: translateY(320px);
+        opacity: 0;
+      }
     }
 
     .card-body {
@@ -539,7 +740,13 @@
       color: #fff;
       font-size: 1.2rem;
       cursor: pointer;
-      z-index: 2;
+      z-index: 5;
+    }
+
+    .modal-media-wrap {
+      position: relative;
+      overflow: hidden;
+      background: #233027;
     }
 
     .modal-img {
@@ -548,6 +755,19 @@
       object-fit: cover;
       display: block;
       background: #233027;
+    }
+
+    .ws-modal-water-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding: 0.7rem 1.8rem;
+      background: #f0fdfa;
+      border-bottom: 1px solid #99f6e4;
+      font-size: 0.88rem;
+      color: #0f172a;
     }
 
     .modal-content {
@@ -586,6 +806,9 @@
     @media (max-width: 640px) {
       .mushroom-grid, .eco-grid, .lang-names {
         grid-template-columns: 1fr;
+      }
+      .ws-modal-water-bar {
+        padding: 0.7rem 1.2rem;
       }
     }
   </style>
@@ -629,6 +852,29 @@
       <div class="result-count" id="resultCount">Đang hiển thị 12 / 12 loài</div>
     </div>
 
+    <!-- Thanh chỉnh Mùa & Thời Gian tự động điều chỉnh lượng nước cho cả 12 ảnh -->
+    <div class="ws-toolbar" id="wsToolbar">
+      <div class="ws-tb-group">
+        <label class="ws-tb-auto">
+          <input type="checkbox" id="wsAutoMode" checked />
+          <span>💧 Tự động theo mùa &amp; giờ thực</span>
+        </label>
+      </div>
+      <div class="ws-tb-group" id="wsSeasonGroup">
+        <button type="button" class="ws-tb-season" data-s="spring">🌸 Xuân</button>
+        <button type="button" class="ws-tb-season" data-s="summer">☀️ Hạ</button>
+        <button type="button" class="ws-tb-season" data-s="autumn">🍂 Thu</button>
+        <button type="button" class="ws-tb-season" data-s="winter">❄️ Đông</button>
+      </div>
+      <div class="ws-tb-time">
+        <span id="wsTimeLabel">07:00 • Sáng sớm</span>
+        <input type="range" id="wsTimeRange" min="0" max="1410" step="30" value="420" />
+      </div>
+      <div class="ws-tb-hint" id="wsToolbarHint">
+        Bấm nút <strong>🚿 Tưới</strong> ngay dưới cạnh ảnh của từng loài nấm để tưới trực tiếp!
+      </div>
+    </div>
+
     <div class="mushroom-grid" id="mushroomGrid"></div>
 
     <section class="table-section">
@@ -656,7 +902,10 @@
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal" role="dialog" aria-modal="true">
       <button class="modal-close" id="modalClose" aria-label="Đóng">&times;</button>
-      <img class="modal-img" id="modalImg" src="" alt="" />
+      <div class="modal-media-wrap" id="modalMediaWrap">
+        <img class="modal-img" id="modalImg" src="" alt="" />
+      </div>
+      <div class="ws-modal-water-bar" id="modalWaterBar"></div>
       <div class="modal-content" id="modalContent"></div>
     </div>
   </div>
@@ -970,6 +1219,35 @@
       }
     ];
 
+    /* === CẤU HÌNH TƯỚI NƯỚC TỰ ĐỘNG THEO MÙA & THỜI GIAN === */
+    const WATER_CFG = {
+      1:  { baseMl: 320, minHum: 70, maxHum: 85 },
+      2:  { baseMl: 450, minHum: 55, maxHum: 70 },
+      3:  { baseMl: 280, minHum: 85, maxHum: 95 },
+      4:  { baseMl: 240, minHum: 85, maxHum: 98 },
+      5:  { baseMl: 300, minHum: 60, maxHum: 80 },
+      6:  { baseMl: 340, minHum: 80, maxHum: 90 },
+      7:  { baseMl: 260, minHum: 75, maxHum: 85 },
+      8:  { baseMl: 420, minHum: 80, maxHum: 90 },
+      9:  { baseMl: 250, minHum: 75, maxHum: 90 },
+      10: { baseMl: 270, minHum: 65, maxHum: 75 },
+      11: { baseMl: 310, minHum: 85, maxHum: 92 },
+      12: { baseMl: 330, minHum: 70, maxHum: 85 }
+    };
+
+    const SEASONS = {
+      spring: { name: "Xuân", factor: 1.0, evap: 1.0 },
+      summer: { name: "Hạ", factor: 1.38, evap: 1.45 },
+      autumn: { name: "Thu", factor: 0.92, evap: 0.9 },
+      winter: { name: "Đông", factor: 0.62, evap: 0.6 }
+    };
+
+    const humidityState = {};
+    mushrooms.forEach((m) => {
+      const cfg = WATER_CFG[m.id] || { minHum: 70 };
+      humidityState[m.id] = Math.max(40, cfg.minHum - 12);
+    });
+
     const gridEl = document.getElementById("mushroomGrid");
     const tableBodyEl = document.getElementById("comparisonBody");
     const searchInput = document.getElementById("searchInput");
@@ -977,14 +1255,167 @@
     const resultCountEl = document.getElementById("resultCount");
     const modalBackdrop = document.getElementById("modalBackdrop");
     const modalClose = document.getElementById("modalClose");
+    const modalMediaWrap = document.getElementById("modalMediaWrap");
     const modalImg = document.getElementById("modalImg");
+    const modalWaterBar = document.getElementById("modalWaterBar");
     const modalContent = document.getElementById("modalContent");
     const hiddenFileInput = document.getElementById("hiddenFileInput");
     const resetAllBtn = document.getElementById("resetAllBtn");
 
+    const wsAutoMode = document.getElementById("wsAutoMode");
+    const wsSeasonBtns = document.querySelectorAll(".ws-tb-season");
+    const wsTimeRange = document.getElementById("wsTimeRange");
+    const wsTimeLabel = document.getElementById("wsTimeLabel");
+    const wsToolbarHint = document.getElementById("wsToolbarHint");
+
     let currentFilter = "all";
     let currentSearch = "";
     let uploadingMushroomId = null;
+
+    let waterAutoMode = true;
+    let currentSeason = "spring";
+    let currentMinutes = 420;
+    let currentModalId = null;
+    const wateringBusy = {};
+
+    function syncRealSeasonAndTime() {
+      const now = new Date();
+      const month = now.getMonth() + 1;
+      if (month >= 3 && month <= 5) currentSeason = "spring";
+      else if (month >= 6 && month <= 8) currentSeason = "summer";
+      else if (month >= 9 && month <= 11) currentSeason = "autumn";
+      else currentSeason = "winter";
+
+      const mins = now.getHours() * 60 + now.getMinutes();
+      currentMinutes = Math.min(1410, Math.round(mins / 30) * 30);
+    }
+
+    function getTimeInfo(mins, speciesId) {
+      const h = mins / 60;
+      if (h >= 5 && h < 9) {
+        return { label: "Sáng sớm", factor: 1.0, tip: "Sáng sớm là thời điểm tốt nhất để tưới giữ ẩm cho nấm." };
+      }
+      if (h >= 9 && h < 16) {
+        return {
+          label: "Trưa nắng",
+          factor: currentSeason === "summer" ? 0.75 : 0.88,
+          tip: "Ban trưa bốc hơi mạnh — hệ thống tự điều chỉnh sang phun sương nhẹ tránh sốc nhiệt."
+        };
+      }
+      if (h >= 16 && h < 19) {
+        return { label: "Chiều mát", factor: 0.95, tip: "Chiều mát rất thích hợp để bù ẩm sau ban ngày." };
+      }
+      return {
+        label: "Ban đêm",
+        factor: speciesId === 3 ? 0.9 : 0.65,
+        tip: "Ban đêm độ ẩm cao — hệ thống tự giảm lượng nước tránh đọng nước gây úng mũ nấm."
+      };
+    }
+
+    function formatTime(mins) {
+      const hh = String(Math.floor(mins / 60)).padStart(2, "0");
+      const mm = String(mins % 60).padStart(2, "0");
+      return `${hh}:${mm}`;
+    }
+
+    function calcWaterMl(speciesId) {
+      const cfg = WATER_CFG[speciesId] || { baseMl: 300, minHum: 70, maxHum: 85 };
+      const hum = humidityState[speciesId] ?? 60;
+      const sFactor = SEASONS[currentSeason].factor;
+      const tFactor = getTimeInfo(currentMinutes, speciesId).factor;
+
+      let hFactor = 1.0;
+      if (hum >= cfg.maxHum) hFactor = 0.15;
+      else if (hum >= cfg.minHum) hFactor = 0.65;
+      else if (hum < cfg.minHum - 15) hFactor = 1.25;
+
+      return Math.max(30, Math.round((cfg.baseMl * sFactor * tFactor * hFactor) / 10) * 10);
+    }
+
+    function spawnRainOnMedia(mediaEl) {
+      if (!mediaEl) return;
+      const rainBox = document.createElement("div");
+      rainBox.className = "ws-photo-rain";
+      mediaEl.appendChild(rainBox);
+
+      for (let i = 0; i < 16; i++) {
+        setTimeout(() => {
+          const drop = document.createElement("span");
+          drop.className = "ws-raindrop";
+          drop.style.left = `${4 + Math.random() * 92}%`;
+          rainBox.appendChild(drop);
+        }, i * 50);
+      }
+      setTimeout(() => rainBox.remove(), 1400);
+    }
+
+    function updateToolbarUI() {
+      if (waterAutoMode) syncRealSeasonAndTime();
+
+      wsSeasonBtns.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.s === currentSeason);
+        btn.disabled = waterAutoMode;
+      });
+      wsTimeRange.value = currentMinutes;
+      wsTimeRange.disabled = waterAutoMode;
+
+      const tInfo = getTimeInfo(currentMinutes, 1);
+      wsTimeLabel.textContent = `${formatTime(currentMinutes)} • ${tInfo.label}`;
+      wsToolbarHint.innerHTML = `Mùa <strong>${SEASONS[currentSeason].name}</strong> (${formatTime(currentMinutes)}): ${tInfo.tip} Bấm <strong>🚿 Tưới</strong> ngay dưới cạnh mỗi ảnh!`;
+    }
+
+    function updateCardWaterStrip(stripEl, speciesId) {
+      if (!stripEl) return;
+      const cfg = WATER_CFG[speciesId] || { minHum: 70, maxHum: 85 };
+      const hum = Math.round(humidityState[speciesId]);
+      const ml = calcWaterMl(speciesId);
+
+      stripEl.querySelector(".ws-hum-num").textContent = `${hum}%`;
+      stripEl.querySelector(".ws-mini-fill").style.width = `${hum}%`;
+
+      const wBtn = stripEl.querySelector(".ws-quick-water-btn");
+      if (!wBtn.disabled) {
+        const isFull = hum >= cfg.maxHum;
+        wBtn.classList.toggle("is-full", isFull);
+        wBtn.textContent = isFull ? `💧 Đủ ẩm (${ml}ml)` : `🚿 Tưới ${ml}ml`;
+        wBtn.title = `Ngưỡng tối ưu: ${cfg.minHum}%–${cfg.maxHum}% • Mùa ${SEASONS[currentSeason].name}`;
+      }
+    }
+
+    function updateAllCardStrips() {
+      updateToolbarUI();
+      document.querySelectorAll(".ws-card-water-strip[data-id]").forEach((stripEl) => {
+        updateCardWaterStrip(stripEl, Number(stripEl.dataset.id));
+      });
+      if (currentModalId !== null && modalBackdrop.classList.contains("open")) {
+        renderModalWaterBar(currentModalId);
+      }
+    }
+
+    function triggerWaterSpecies(speciesId, mediaContainer, onTick, onDone) {
+      if (wateringBusy[speciesId]) return;
+      wateringBusy[speciesId] = true;
+
+      const ml = calcWaterMl(speciesId);
+      const startHum = humidityState[speciesId];
+      const targetHum = Math.min(98, startHum + Math.max(5, Math.round(ml / 16)));
+      const steps = 12;
+      const delta = (targetHum - startHum) / steps;
+      let step = 0;
+
+      spawnRainOnMedia(mediaContainer);
+
+      const timer = setInterval(() => {
+        step++;
+        humidityState[speciesId] = Math.min(98, humidityState[speciesId] + delta);
+        if (onTick) onTick();
+        if (step >= steps) {
+          clearInterval(timer);
+          wateringBusy[speciesId] = false;
+          if (onDone) onDone(ml);
+        }
+      }, 75);
+    }
 
     function getInitialImageSrc(item) {
       const saved = loadSavedImages();
@@ -1041,6 +1472,19 @@
               <button class="upload-local-btn pick-btn" type="button">📷 Đổi ảnh của tôi</button>
             </div>
           </div>
+
+          <div class="ws-card-water-strip" data-id="${item.id}">
+            <div class="ws-hum-group">
+              <span>💧</span>
+              <span class="ws-hum-num"></span>
+              <div class="ws-mini-track"><div class="ws-mini-fill"></div></div>
+            </div>
+            <div class="ws-strip-actions">
+              <button type="button" class="ws-quick-water-btn"></button>
+              <button type="button" class="ws-quick-dry-btn" title="Mô phỏng khô đi">☀️</button>
+            </div>
+          </div>
+
           <div class="card-body">
             <h3 class="card-title-vi">${item.viName}</h3>
             <div class="card-scientific">${item.scientific}</div>
@@ -1085,7 +1529,37 @@
         `;
 
         const imgEl = card.querySelector("img");
+        const mediaEl = card.querySelector(".card-media");
+        const stripEl = card.querySelector(".ws-card-water-strip");
+        const waterBtn = stripEl.querySelector(".ws-quick-water-btn");
+        const dryBtn = stripEl.querySelector(".ws-quick-dry-btn");
+
+        updateCardWaterStrip(stripEl, item.id);
+
         imgEl.addEventListener("error", () => handleImageError(imgEl, item));
+
+        waterBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          waterBtn.disabled = true;
+          triggerWaterSpecies(
+            item.id,
+            mediaEl,
+            () => updateCardWaterStrip(stripEl, item.id),
+            (ml) => {
+              waterBtn.disabled = false;
+              waterBtn.textContent = `✅ +${ml}ml`;
+              setTimeout(() => updateCardWaterStrip(stripEl, item.id), 1300);
+            }
+          );
+        });
+
+        dryBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (wateringBusy[item.id]) return;
+          const loss = Math.round(14 * SEASONS[currentSeason].evap);
+          humidityState[item.id] = Math.max(15, humidityState[item.id] - loss);
+          updateCardWaterStrip(stripEl, item.id);
+        });
 
         card.querySelector(".detail-btn").addEventListener("click", () => openModal(item));
         card.querySelector(".pick-btn").addEventListener("click", () => {
@@ -1135,12 +1609,60 @@
       });
     }
 
+    function renderModalWaterBar(speciesId) {
+      const cfg = WATER_CFG[speciesId] || { minHum: 70, maxHum: 85 };
+      const hum = Math.round(humidityState[speciesId]);
+      const ml = calcWaterMl(speciesId);
+      const tInfo = getTimeInfo(currentMinutes, speciesId);
+
+      modalWaterBar.innerHTML = `
+        <span>💧 Độ ẩm: <strong>${hum}%</strong> (Ngưỡng ${cfg.minHum}%–${cfg.maxHum}%) • Mùa ${SEASONS[currentSeason].name} (${tInfo.label})</span>
+        <div class="ws-strip-actions">
+          <button type="button" class="ws-quick-water-btn" id="wsModalWaterBtn">${hum >= cfg.maxHum ? `💧 Đủ ẩm (${ml}ml)` : `🚿 Tưới ngay (${ml}ml)`}</button>
+          <button type="button" class="ws-quick-dry-btn" id="wsModalDryBtn" style="color:#b45309; border-color:#cbd5e1; background:#fff;" title="Mô phỏng khô đi">☀️</button>
+        </div>
+      `;
+
+      const mWaterBtn = modalWaterBar.querySelector("#wsModalWaterBtn");
+      const mDryBtn = modalWaterBar.querySelector("#wsModalDryBtn");
+
+      mWaterBtn.addEventListener("click", () => {
+        mWaterBtn.disabled = true;
+        triggerWaterSpecies(
+          speciesId,
+          modalMediaWrap,
+          () => {
+            const strip = document.querySelector(`.ws-card-water-strip[data-id="${speciesId}"]`);
+            updateCardWaterStrip(strip, speciesId);
+          },
+          () => {
+            mWaterBtn.disabled = false;
+            renderModalWaterBar(speciesId);
+            const strip = document.querySelector(`.ws-card-water-strip[data-id="${speciesId}"]`);
+            updateCardWaterStrip(strip, speciesId);
+          }
+        );
+      });
+
+      mDryBtn.addEventListener("click", () => {
+        if (wateringBusy[speciesId]) return;
+        const loss = Math.round(14 * SEASONS[currentSeason].evap);
+        humidityState[speciesId] = Math.max(15, humidityState[speciesId] - loss);
+        renderModalWaterBar(speciesId);
+        const strip = document.querySelector(`.ws-card-water-strip[data-id="${speciesId}"]`);
+        updateCardWaterStrip(strip, speciesId);
+      });
+    }
+
     function openModal(item) {
+      currentModalId = item.id;
       const imgInfo = getInitialImageSrc(item);
       modalImg.dataset.stage = imgInfo.stage;
       modalImg.src = imgInfo.src;
       modalImg.alt = item.viName;
       modalImg.onerror = () => handleImageError(modalImg, item);
+
+      renderModalWaterBar(item.id);
 
       const sourceHtml = item.sourceUrl
         ? `Nguồn: <strong>${item.sourceLabel}</strong> — <a href="${item.sourceUrl}" target="_blank" rel="noopener">Mở bài viết gốc</a>`
@@ -1219,6 +1741,25 @@
       });
     });
 
+    wsAutoMode.addEventListener("change", () => {
+      waterAutoMode = wsAutoMode.checked;
+      updateAllCardStrips();
+    });
+
+    wsSeasonBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (waterAutoMode) return;
+        currentSeason = btn.dataset.s;
+        updateAllCardStrips();
+      });
+    });
+
+    wsTimeRange.addEventListener("input", (e) => {
+      if (waterAutoMode) return;
+      currentMinutes = Number(e.target.value);
+      updateAllCardStrips();
+    });
+
     modalClose.addEventListener("click", () => modalBackdrop.classList.remove("open"));
     modalBackdrop.addEventListener("click", (e) => {
       if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
@@ -1238,1389 +1779,12 @@
       applyFilters();
     });
 
+    setInterval(() => {
+      if (waterAutoMode) updateAllCardStrips();
+    }, 60000);
+
+    updateToolbarUI();
     applyFilters();
   </script>
 </body>
 </html>
-/* === BỘ TƯỚI NƯỚC / PHUN SƯƠNG TƯƠNG TÁC THEO MÙA & THỜI GIAN === */
-.water-sim-section {
-  margin: 1.8rem auto 2.2rem;
-  padding: 1.5rem;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(13, 148, 136, 0.22);
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
-  position: relative;
-  overflow: hidden;
-  color: var(--text, #1e293b);
-}
-.water-sim-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 1.2rem;
-}
-.water-sim-header h2 {
-  margin: 0 0 0.25rem;
-  font-size: 1.35rem;
-  color: #0f766e;
-}
-.water-sim-header p {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--muted, #64748b);
-}
-.ws-auto-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.45rem 0.85rem;
-  border-radius: 999px;
-  background: #f0fdfa;
-  border: 1px solid #99f6e4;
-  cursor: pointer;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #0f766e;
-}
-.ws-auto-pill input {
-  accent-color: #0d9488;
-  width: 16px;
-  height: 16px;
-  cursor: pointer;
-}
-.ws-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 1.25rem;
-}
-@media (max-width: 820px) {
-  .ws-grid {
-    grid-template-columns: 1fr;
-  }
-}
-.ws-panel {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.95rem;
-}
-.ws-field label {
-  display: block;
-  font-size: 0.86rem;
-  font-weight: 600;
-  margin-bottom: 0.4rem;
-  color: #334155;
-}
-.ws-select {
-  width: 100%;
-  padding: 0.6rem 0.75rem;
-  border-radius: 10px;
-  border: 1px solid #cbd5e1;
-  background: #fff;
-  font-size: 0.92rem;
-  color: #0f172a;
-}
-.ws-season-row {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.5rem;
-}
-.ws-season-btn {
-  padding: 0.55rem 0.35rem;
-  border-radius: 10px;
-  border: 1px solid #cbd5e1;
-  background: #fff;
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 0.85rem;
-  transition: all 0.2s;
-}
-.ws-season-btn.active {
-  background: #0d9488;
-  color: #fff;
-  border-color: #0d9488;
-}
-.ws-season-btn:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
-}
-.ws-time-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem;
-}
-.ws-range {
-  width: 100%;
-  accent-color: #0d9488;
-  cursor: pointer;
-}
-.ws-time-ticks {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.74rem;
-  color: var(--muted, #64748b);
-}
-.ws-metrics {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-}
-.ws-stat {
-  background: #fff;
-  border: 1px solid #ccfbf1;
-  border-radius: 12px;
-  padding: 0.8rem;
-}
-.ws-stat-label {
-  font-size: 0.78rem;
-  color: var(--muted, #64748b);
-}
-.ws-stat-val {
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: #0f766e;
-  margin: 0.15rem 0;
-}
-.ws-stat-sub {
-  font-size: 0.76rem;
-  color: #475569;
-}
-.ws-bar-bg {
-  width: 100%;
-  height: 9px;
-  background: #e2e8f0;
-  border-radius: 999px;
-  overflow: hidden;
-  margin-top: 0.4rem;
-}
-.ws-bar-fill {
-  height: 100%;
-  background: linear-gradient(90deg, #06b6d4, #0d9488);
-  transition: width 0.3s ease;
-}
-.ws-target-info {
-  font-size: 0.84rem;
-  padding: 0.65rem 0.8rem;
-  border-radius: 10px;
-  background: #ecfeff;
-  border: 1px solid #bae6fd;
-  color: #0e7490;
-}
-.ws-advice {
-  font-size: 0.86rem;
-  padding: 0.75rem 0.85rem;
-  border-radius: 10px;
-  background: #ecfdf5;
-  border-left: 4px solid #10b981;
-  color: #065f46;
-}
-.ws-advice.warn {
-  background: #fffbeb;
-  border-left-color: #f59e0b;
-  color: #92400e;
-}
-.ws-actions {
-  display: flex;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-}
-.ws-btn-water {
-  flex: 1;
-  padding: 0.72rem 1rem;
-  border: none;
-  border-radius: 10px;
-  background: #0d9488;
-  color: #fff;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.2s, opacity 0.2s;
-}
-.ws-btn-water:hover:not(:disabled) {
-  background: #0f766e;
-}
-.ws-btn-water:disabled {
-  opacity: 0.65;
-  cursor: wait;
-}
-.ws-btn-dry {
-  padding: 0.72rem 0.95rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-  background: #fff;
-  color: #334155;
-  font-weight: 600;
-  cursor: pointer;
-}
-.ws-btn-dry:hover {
-  background: #f1f5f9;
-}
-.ws-log {
-  font-size: 0.78rem;
-  color: var(--muted, #64748b);
-}
-.ws-drops-layer {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  z-index: 2;
-}
-.ws-drop {
-  position: absolute;
-  top: -12px;
-  width: 6px;
-  height: 12px;
-  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-  background: rgba(6, 182, 212, 0.7);
-  animation: wsFall 0.75s linear forwards;
-}
-@keyframes wsFall {
-  to {
-    transform: translateY(340px);
-    opacity: 0;
-  }
-}
-.ws-modal-jump-btn {
-  margin-top: 0.85rem;
-  padding: 0.6rem 1rem;
-  border: none;
-  border-radius: 10px;
-  background: #0d9488;
-  color: #fff;
-  font-weight: 600;
-  cursor: pointer;
-}
-.ws-modal-jump-btn:hover {
-  background: #0f766e;
-}
-/* === BỘ TƯỚI NƯỚC / PHUN SƯƠNG TƯƠNG TÁC THEO MÙA & THỜI GIAN === */
-.water-sim-section {
-  margin: 1.8rem auto 2.2rem;
-  padding: 1.5rem;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(13, 148, 136, 0.22);
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
-  position: relative;
-  overflow: hidden;
-  color: var(--text, #1e293b);
-}
-.water-sim-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 1.2rem;
-}
-.water-sim-header h2 {
-  margin: 0 0 0.25rem;
-  font-size: 1.35rem;
-  color: #0f766e;
-}
-.water-sim-header p {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--muted, #64748b);
-}
-.ws-auto-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.45rem 0.85rem;
-  border-radius: 999px;
-  background: #f0fdfa;
-  border: 1px solid #99f6e4;
-  cursor: pointer;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #0f766e;
-}
-.ws-auto-pill input {
-  accent-color: #0d9488;
-  width: 16px;
-  height: 16px;
-  cursor: pointer;
-}
-.ws-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 1.25rem;
-}
-@media (max-width: 820px) {
-  .ws-grid {
-    grid-template-columns: 1fr;
-  }
-}
-.ws-panel {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.95rem;
-}
-.ws-field label {
-  display: block;
-  font-size: 0.86rem;
-  font-weight: 600;
-  margin-bottom: 0.4rem;
-  color: #334155;
-}
-.ws-select {
-  width: 100%;
-  padding: 0.6rem 0.75rem;
-  border-radius: 10px;
-  border: 1px solid #cbd5e1;
-  background: #fff;
-  font-size: 0.92rem;
-  color: #0f172a;
-}
-.ws-season-row {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.5rem;
-}
-.ws-season-btn {
-  padding: 0.55rem 0.35rem;
-  border-radius: 10px;
-  border: 1px solid #cbd5e1;
-  background: #fff;
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 0.85rem;
-  transition: all 0.2s;
-}
-.ws-season-btn.active {
-  background: #0d9488;
-  color: #fff;
-  border-color: #0d9488;
-}
-.ws-season-btn:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
-}
-.ws-time-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem;
-}
-.ws-range {
-  width: 100%;
-  accent-color: #0d9488;
-  cursor: pointer;
-}
-.ws-time-ticks {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.74rem;
-  color: var(--muted, #64748b);
-}
-.ws-metrics {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-}
-.ws-stat {
-  background: #fff;
-  border: 1px solid #ccfbf1;
-  border-radius: 12px;
-  padding: 0.8rem;
-}
-.ws-stat-label {
-  font-size: 0.78rem;
-  color: var(--muted, #64748b);
-}
-.ws-stat-val {
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: #0f766e;
-  margin: 0.15rem 0;
-}
-.ws-stat-sub {
-  font-size: 0.76rem;
-  color: #475569;
-}
-.ws-bar-bg {
-  width: 100%;
-  height: 9px;
-  background: #e2e8f0;
-  border-radius: 999px;
-  overflow: hidden;
-  margin-top: 0.4rem;
-}
-.ws-bar-fill {
-  height: 100%;
-  background: linear-gradient(90deg, #06b6d4, #0d9488);
-  transition: width 0.3s ease;
-}
-.ws-target-info {
-  font-size: 0.84rem;
-  padding: 0.65rem 0.8rem;
-  border-radius: 10px;
-  background: #ecfeff;
-  border: 1px solid #bae6fd;
-  color: #0e7490;
-}
-.ws-advice {
-  font-size: 0.86rem;
-  padding: 0.75rem 0.85rem;
-  border-radius: 10px;
-  background: #ecfdf5;
-  border-left: 4px solid #10b981;
-  color: #065f46;
-}
-.ws-advice.warn {
-  background: #fffbeb;
-  border-left-color: #f59e0b;
-  color: #92400e;
-}
-.ws-actions {
-  display: flex;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-}
-.ws-btn-water {
-  flex: 1;
-  padding: 0.72rem 1rem;
-  border: none;
-  border-radius: 10px;
-  background: #0d9488;
-  color: #fff;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.2s, opacity 0.2s;
-}
-.ws-btn-water:hover:not(:disabled) {
-  background: #0f766e;
-}
-.ws-btn-water:disabled {
-  opacity: 0.65;
-  cursor: wait;
-}
-.ws-btn-dry {
-  padding: 0.72rem 0.95rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-  background: #fff;
-  color: #334155;
-  font-weight: 600;
-  cursor: pointer;
-}
-.ws-btn-dry:hover {
-  background: #f1f5f9;
-}
-.ws-log {
-  font-size: 0.78rem;
-  color: var(--muted, #64748b);
-}
-.ws-drops-layer {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  z-index: 2;
-}
-.ws-drop {
-  position: absolute;
-  top: -12px;
-  width: 6px;
-  height: 12px;
-  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-  background: rgba(6, 182, 212, 0.7);
-  animation: wsFall 0.75s linear forwards;
-}
-@keyframes wsFall {
-  to {
-    transform: translateY(340px);
-    opacity: 0;
-  }
-}
-.ws-modal-jump-btn {
-  margin-top: 0.85rem;
-  padding: 0.6rem 1rem;
-  border: none;
-  border-radius: 10px;
-  background: #0d9488;
-  color: #fff;
-  font-weight: 600;
-  cursor: pointer;
-}
-.ws-modal-jump-btn:hover {
-  background: #0f766e;
-}<!-- === CHẾ ĐỘ TƯỚI NƯỚC / PHUN SƯƠNG TƯƠNG TÁC === -->
-<section id="wateringSimulator" class="water-sim-section">
-  <div class="ws-drops-layer" id="wsDropsLayer"></div>
-
-  <div class="water-sim-header">
-    <div>
-      <h2>💧 Chế Độ Tưới Nước &amp; Phun Sương Thông Minh</h2>
-      <p>Tự động tính lượng nước theo loài nấm, mùa trong năm và khung giờ trong ngày</p>
-    </div>
-    <label class="ws-auto-pill">
-      <input type="checkbox" id="wsAutoMode" checked />
-      <span id="wsAutoLabel">Tự động theo giờ thực tế</span>
-    </label>
-  </div>
-
-  <div class="ws-grid">
-    <!-- Cột điều khiển -->
-    <div class="ws-panel">
-      <div class="ws-field">
-        <label for="wsSpeciesSelect">🍄 Chọn loài nấm cần chăm sóc:</label>
-        <select id="wsSpeciesSelect" class="ws-select"></select>
-      </div>
-
-      <div class="ws-field">
-        <label>🌦️ Mùa mô phỏng / hiện tại:</label>
-        <div class="ws-season-row" id="wsSeasonRow">
-          <button type="button" class="ws-season-btn" data-season="spring">🌸 Xuân</button>
-          <button type="button" class="ws-season-btn" data-season="summer">☀️ Hạ</button>
-          <button type="button" class="ws-season-btn" data-season="autumn">🍂 Thu</button>
-          <button type="button" class="ws-season-btn" data-season="winter">❄️ Đông</button>
-        </div>
-      </div>
-
-      <div class="ws-field">
-        <div class="ws-time-top">
-          <label for="wsTimeSlider" style="margin:0;">🕒 Khung giờ trong ngày:</label>
-          <strong id="wsTimeText">07:00 • Sáng sớm</strong>
-        </div>
-        <input type="range" id="wsTimeSlider" class="ws-range" min="0" max="1410" step="30" value="420" />
-        <div class="ws-time-ticks">
-          <span>00:00</span>
-          <span>06:00</span>
-          <span>12:00</span>
-          <span>18:00</span>
-          <span>23:30</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Cột hiển thị thông số & nút tưới -->
-    <div class="ws-panel">
-      <div class="ws-metrics">
-        <div class="ws-stat">
-          <div class="ws-stat-label">Lượng nước tự động</div>
-          <div class="ws-stat-val" id="wsWaterMl">300 ml</div>
-          <div class="ws-stat-sub" id="wsMethodText">Phun sương &amp; tưới ẩm</div>
-        </div>
-        <div class="ws-stat">
-          <div class="ws-stat-label">Độ ẩm giá thể / môi trường</div>
-          <div class="ws-stat-val" id="wsHumidityVal">58%</div>
-          <div class="ws-bar-bg">
-            <div class="ws-bar-fill" id="wsHumidityBar" style="width: 58%;"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="ws-target-info" id="wsTargetInfo">
-        Ngưỡng lý tưởng của loài: 70%–85%
-      </div>
-
-      <div class="ws-advice" id="wsAdviceBox">
-        ✅ Khung giờ lý tưởng để phun sương giữ ẩm.
-      </div>
-
-      <div class="ws-actions">
-        <button type="button" id="wsWaterBtn" class="ws-btn-water">
-          🚿 Tưới / Phun sương (<span id="wsBtnMl">300 ml</span>)
-        </button>
-        <button type="button" id="wsDryBtn" class="ws-btn-dry">
-          ☀️ Mô phỏng khô hạn (-15%)
-        </button>
-      </div>
-
-      <div class="ws-log" id="wsLog">Chưa có lượt tưới nào trong phiên này.</div>
-    </div>
-  </div>
-</section>/* === LOGIC TƯỚI NƯỚC TƯƠNG TÁC TỰ ĐỘNG THEO MÙA & THỜI GIAN === */
-(function initMushroomWateringSystem() {
-  // Hồ sơ tưới riêng cho 12 loài nấm theo đúng ID trong mảng mushrooms
-  const WATER_PROFILES = {
-    1:  { baseMl: 320, minHum: 70, maxHum: 85, idealSeason: "summer", method: "Tưới gốc & phun sương nhẹ" }, // Nấm Hoàng Đế
-    2:  { baseMl: 450, minHum: 55, maxHum: 70, idealSeason: "summer", method: "Tưới đất sâu (tránh úng)" }, // Nấm Cục Đen
-    3:  { baseMl: 280, minHum: 85, maxHum: 95, idealSeason: "summer", method: "Phun sương mịn liên tục" }, // Nấm Phát Quang
-    4:  { baseMl: 240, minHum: 85, maxHum: 98, idealSeason: "winter", method: "Phun sương giữ màng ẩm" }, // Nấm Nhầy Tím
-    5:  { baseMl: 300, minHum: 60, maxHum: 80, idealSeason: "autumn", method: "Tưới ẩm đất mùn" }, // Nấm Mực Chim Ác Là
-    6:  { baseMl: 340, minHum: 80, maxHum: 90, idealSeason: "summer", method: "Giữ ẩm đất & tán thấp" }, // Nấm Hỏa Diệm
-    7:  { baseMl: 260, minHum: 75, maxHum: 85, idealSeason: "spring", method: "Phun sương thân gỗ mục" }, // Nấm Vân Chi
-    8:  { baseMl: 420, minHum: 80, maxHum: 90, idealSeason: "summer", method: "Tưới giá thể tre + phun sương" }, // Nấm Trúc Sanh
-    9:  { baseMl: 250, minHum: 75, maxHum: 90, idealSeason: "summer", method: "Phun sương cành gỗ ẩm" }, // Nấm Vàng Lông Gai
-    10: { baseMl: 270, minHum: 65, maxHum: 75, idealSeason: "spring", method: "Tưới ẩm nhẹ đất cát" }, // Nấm Não Giả
-    11: { baseMl: 310, minHum: 85, maxHum: 92, idealSeason: "winter", method: "Phun sương nhà nấm" }, // Nấm Bạch Ngọc
-    12: { baseMl: 330, minHum: 70, maxHum: 85, idealSeason: "autumn", method: "Tưới nhẹ đất rừng lá kim" } // Nấm Độc Đỏ
-  };
-
-  const SEASONS = {
-    spring: { label: "Xuân", factor: 1.0, evap: 1.0 },
-    summer: { label: "Hạ", factor: 1.38, evap: 1.45 },
-    autumn: { label: "Thu", factor: 0.92, evap: 0.9 },
-    winter: { label: "Đông", factor: 0.62, evap: 0.6 }
-  };
-
-  const autoCheck = document.getElementById("wsAutoMode");
-  const autoLabel = document.getElementById("wsAutoLabel");
-  const speciesSelect = document.getElementById("wsSpeciesSelect");
-  const seasonButtons = document.querySelectorAll(".ws-season-btn");
-  const timeSlider = document.getElementById("wsTimeSlider");
-  const timeText = document.getElementById("wsTimeText");
-  const waterMlEl = document.getElementById("wsWaterMl");
-  const methodTextEl = document.getElementById("wsMethodText");
-  const humidityValEl = document.getElementById("wsHumidityVal");
-  const humidityBarEl = document.getElementById("wsHumidityBar");
-  const targetInfoEl = document.getElementById("wsTargetInfo");
-  const adviceBox = document.getElementById("wsAdviceBox");
-  const waterBtn = document.getElementById("wsWaterBtn");
-  const dryBtn = document.getElementById("wsDryBtn");
-  const btnMlEl = document.getElementById("wsBtnMl");
-  const logEl = document.getElementById("wsLog");
-  const dropsLayer = document.getElementById("wsDropsLayer");
-
-  if (!speciesSelect || typeof mushrooms === "undefined") return;
-
-  // Đổ danh sách 12 loài nấm từ mảng mushrooms sẵn có
-  mushrooms.forEach((m) => {
-    const opt = document.createElement("option");
-    opt.value = m.id;
-    opt.textContent = `${m.viName} (${m.scientific})`;
-    speciesSelect.appendChild(opt);
-  });
-
-  let selectedId = mushrooms[0].id;
-  let season = "spring";
-  let minutes = 420;
-  let currentHumidity = 62;
-  let recommendedMl = 300;
-  let wateringBusy = false;
-
-  function syncRealTime() {
-    const now = new Date();
-    const month = now.getMonth() + 1;
-    if (month >= 3 && month <= 5) season = "spring";
-    else if (month >= 6 && month <= 8) season = "summer";
-    else if (month >= 9 && month <= 11) season = "autumn";
-    else season = "winter";
-
-    const m = now.getHours() * 60 + now.getMinutes();
-    minutes = Math.min(1410, Math.round(m / 30) * 30);
-  }
-
-  function getTimeRule(mins, profile) {
-    const h = mins / 60;
-    if (h >= 5 && h < 9) {
-      return {
-        label: "Sáng sớm",
-        factor: 1.0,
-        warn: false,
-        msg: "✅ Sáng sớm là thời điểm tốt nhất để tưới giá thể và phun sương tạo ẩm cho nấm."
-      };
-    }
-    if (h >= 9 && h < 16) {
-      return {
-        label: "Trưa / Đầu giờ chiều",
-        factor: season === "summer" ? 0.75 : 0.88,
-        warn: true,
-        msg: "⚠️ Ban trưa dễ bốc hơi nóng và gây sốc nhiệt. Hệ thống chuyển sang phun sương nhẹ hạ nhiệt, tránh tưới đẫm."
-      };
-    }
-    if (h >= 16 && h < 19) {
-      return {
-        label: "Chiều mát",
-        factor: 0.95,
-        warn: false,
-        msg: "✅ Chiều mát rất phù hợp để bù ẩm sau ban ngày mà không gây đọng nước lâu."
-      };
-    }
-    // Ban đêm: Nấm phát quang (ID 3) vẫn ưa ẩm đêm cao, các loài khác giảm để tránh thối mũ nấm
-    const nightFactor = selectedId === 3 ? 0.9 : 0.65;
-    return {
-      label: "Tối / Đêm",
-      factor: nightFactor,
-      warn: selectedId !== 3,
-      msg: selectedId === 3
-        ? "🌙 Nấm Phát Quang phát sáng mạnh và ưa ẩm cao vào ban đêm, duy trì phun sương mịn."
-        : "🌙 Ban đêm độ ẩm không khí tăng cao; giảm lượng nước để tránh úng rễ tơ và nấm mốc cạnh tranh."
-    };
-  }
-
-  function formatMinutes(mins) {
-    const hh = String(Math.floor(mins / 60)).padStart(2, "0");
-    const mm = String(mins % 60).padStart(2, "0");
-    return `${hh}:${mm}`;
-  }
-
-  function updateUI() {
-    const isAuto = autoCheck.checked;
-    if (isAuto) {
-      syncRealTime();
-      autoLabel.textContent = "Tự động theo giờ thực tế";
-    } else {
-      autoLabel.textContent = "Chế độ mô phỏng tùy chỉnh";
-    }
-
-    seasonButtons.forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.season === season);
-      btn.disabled = isAuto || wateringBusy;
-    });
-    timeSlider.value = minutes;
-    timeSlider.disabled = isAuto || wateringBusy;
-
-    const item = mushrooms.find((m) => m.id === selectedId) || mushrooms[0];
-    const prof = WATER_PROFILES[item.id] || { baseMl: 300, minHum: 70, maxHum: 85, idealSeason: "spring", method: "Phun sương" };
-    const seasonObj = SEASONS[season];
-    const timeObj = getTimeRule(minutes, prof);
-
-    // Tự điều chỉnh theo độ ẩm hiện tại so với ngưỡng của từng loài nấm
-    let humFactor = 1.0;
-    if (currentHumidity >= prof.maxHum) humFactor = 0.15;
-    else if (currentHumidity >= prof.minHum) humFactor = 0.65;
-    else if (currentHumidity < prof.minHum - 15) humFactor = 1.25;
-
-    recommendedMl = Math.max(
-      30,
-      Math.round((prof.baseMl * seasonObj.factor * timeObj.factor * humFactor) / 10) * 10
-    );
-
-    timeText.textContent = `${formatMinutes(minutes)} • ${timeObj.label}`;
-    waterMlEl.textContent = `${recommendedMl} ml`;
-    btnMlEl.textContent = `${recommendedMl} ml`;
-    methodTextEl.textContent = `${prof.method} • Mùa ${seasonObj.label}`;
-
-    humidityValEl.textContent = `${Math.round(currentHumidity)}%`;
-    humidityBarEl.style.width = `${Math.min(100, Math.max(0, currentHumidity))}%`;
-    targetInfoEl.innerHTML = `<strong>${item.viName}</strong> — Ngưỡng tối ưu: <strong>${prof.minHum}%–${prof.maxHum}%</strong> (${item.water})`;
-
-    if (currentHumidity >= prof.maxHum) {
-      adviceBox.className = "ws-advice warn";
-      adviceBox.textContent = `💧 Độ ẩm hiện tại (${Math.round(currentHumidity)}%) đã đạt/vượt ngưỡng tối đa (${prof.maxHum}%). Hệ thống tự giảm nước tối thiểu để tránh ngập úng!`;
-    } else {
-      adviceBox.className = timeObj.warn ? "ws-advice warn" : "ws-advice";
-      adviceBox.textContent = timeObj.msg;
-    }
-  }
-
-  function spawnWaterDrops() {
-    for (let i = 0; i < 18; i++) {
-      setTimeout(() => {
-        const drop = document.createElement("span");
-        drop.className = "ws-drop";
-        drop.style.left = `${Math.random() * 100}%`;
-        dropsLayer.appendChild(drop);
-        setTimeout(() => drop.remove(), 800);
-      }, i * 70);
-    }
-  }
-
-  autoCheck.addEventListener("change", updateUI);
-
-  speciesSelect.addEventListener("change", (e) => {
-    selectedId = Number(e.target.value);
-    updateUI();
-  });
-
-  seasonButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      if (autoCheck.checked || wateringBusy) return;
-      season = btn.dataset.season;
-      updateUI();
-    });
-  });
-
-  timeSlider.addEventListener("input", (e) => {
-    if (autoCheck.checked || wateringBusy) return;
-    minutes = Number(e.target.value);
-    updateUI();
-  });
-
-  waterBtn.addEventListener("click", () => {
-    if (wateringBusy) return;
-    wateringBusy = true;
-    waterBtn.disabled = true;
-    dryBtn.disabled = true;
-    spawnWaterDrops();
-
-    const gain = Math.min(98 - currentHumidity, Math.max(4, Math.round(recommendedMl / 16)));
-    const targetHum = Math.min(98, currentHumidity + gain);
-    const steps = 16;
-    const stepDelta = (targetHum - currentHumidity) / steps;
-    let step = 0;
-
-    const timer = setInterval(() => {
-      step++;
-      currentHumidity = Math.min(98, currentHumidity + stepDelta);
-      updateUI();
-      if (step >= steps) {
-        clearInterval(timer);
-        wateringBusy = false;
-        waterBtn.disabled = false;
-        dryBtn.disabled = false;
-        const item = mushrooms.find((m) => m.id === selectedId);
-        const nowStr = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
-        logEl.textContent = `Đã tưới ${recommendedMl} ml cho "${item.viName}" lúc ${nowStr} (Mùa ${SEASONS[season].label}, độ ẩm đạt ${Math.round(currentHumidity)}%).`;
-      }
-    }, 90);
-  });
-
-  dryBtn.addEventListener("click", () => {
-    if (wateringBusy) return;
-    const loss = Math.round(15 * SEASONS[season].evap);
-    currentHumidity = Math.max(15, currentHumidity - loss);
-    updateUI();
-  });
-
-  // Tự động gắn nút "Mô phỏng tưới loài này" vào cửa sổ Xem chi tiết (#modalContent)
-  const modalObserver = new MutationObserver(() => {
-    if (!modalContent || modalContent.querySelector(".ws-modal-jump-btn")) return;
-    const titleEl = modalContent.querySelector("h3");
-    if (!titleEl) return;
-    const matched = mushrooms.find((m) => m.viName === titleEl.textContent.trim());
-    if (!matched) return;
-
-    const jumpBtn = document.createElement("button");
-    jumpBtn.type = "button";
-    jumpBtn.className = "ws-modal-jump-btn";
-    jumpBtn.textContent = "💧 Mô phỏng tưới tự động cho loài này";
-    jumpBtn.addEventListener("click", () => {
-      selectedId = matched.id;
-      speciesSelect.value = String(matched.id);
-      modalBackdrop.classList.remove("open");
-      updateUI();
-      document.getElementById("wateringSimulator").scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-    modalContent.appendChild(jumpBtn);
-  });
-  if (modalContent) {
-    modalObserver.observe(modalContent, { childList: true });
-  }
-
-  setInterval(() => {
-    if (autoCheck.checked && !wateringBusy) updateUI();
-  }, 60000);
-
-  updateUI();
-})();/* === THANH MÙA & GIỜ + NÚT TƯỚI TRỰC TIẾP TRÊN ẢNH === */
-.ws-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1.1rem;
-  margin: 1rem 0 1.25rem;
-  padding: 0.8rem 1rem;
-  border-radius: 14px;
-  background: rgba(240, 253, 250, 0.95);
-  border: 1px solid #99f6e4;
-  color: #0f172a;
-}
-.ws-tb-group {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-.ws-tb-auto {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #0f766e;
-  cursor: pointer;
-}
-.ws-tb-auto input {
-  accent-color: #0d9488;
-  cursor: pointer;
-}
-.ws-tb-season {
-  padding: 0.35rem 0.65rem;
-  border-radius: 999px;
-  border: 1px solid #cbd5e1;
-  background: #fff;
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-.ws-tb-season.active {
-  background: #0d9488;
-  color: #fff;
-  border-color: #0d9488;
-}
-.ws-tb-season:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-.ws-tb-time {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.83rem;
-  font-weight: 600;
-  color: #334155;
-}
-.ws-tb-time input[type="range"] {
-  width: 130px;
-  accent-color: #0d9488;
-  cursor: pointer;
-}
-
-/* Nút & thanh độ ẩm nổi ngay cạnh dưới của mỗi ảnh nấm */
-.ws-img-overlay-bar {
-  position: absolute;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.4rem;
-  padding: 0.35rem 0.5rem;
-  background: rgba(15, 23, 42, 0.72);
-  backdrop-filter: blur(6px);
-  color: #fff;
-  border-radius: 10px;
-  font-size: 0.76rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
-  box-sizing: border-box;
-}
-.ws-hum-pill {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.ws-mini-track {
-  width: 36px;
-  height: 6px;
-  background: rgba(255, 255, 255, 0.25);
-  border-radius: 999px;
-  overflow: hidden;
-}
-.ws-mini-fill {
-  height: 100%;
-  background: #2dd4bf;
-  transition: width 0.3s ease;
-}
-.ws-img-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-}
-.ws-quick-water-btn {
-  border: none;
-  border-radius: 8px;
-  padding: 0.32rem 0.6rem;
-  background: #0d9488;
-  color: #fff;
-  font-size: 0.76rem;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background 0.18s, transform 0.1s;
-}
-.ws-quick-water-btn:hover:not(:disabled) {
-  background: #14b8a6;
-}
-.ws-quick-water-btn:active:not(:disabled) {
-  transform: scale(0.96);
-}
-.ws-quick-water-btn:disabled {
-  opacity: 0.75;
-  cursor: wait;
-}
-.ws-quick-dry-btn {
-  border: none;
-  border-radius: 8px;
-  padding: 0.32rem 0.45rem;
-  background: rgba(255, 255, 255, 0.18);
-  color: #fde68a;
-  font-size: 0.75rem;
-  cursor: pointer;
-}
-.ws-quick-dry-btn:hover {
-  background: rgba(255, 255, 255, 0.3);
-}
-
-/* Hiệu ứng giọt nước rơi ngay trên ảnh nấm */
-.ws-photo-rain {
-  position: absolute;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 4;
-}
-.ws-raindrop {
-  position: absolute;
-  top: -12px;
-  width: 5px;
-  height: 11px;
-  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-  background: rgba(56, 189, 248, 0.88);
-  animation: wsPhotoFall 0.65s linear forwards;
-}
-@keyframes wsPhotoFall {
-  to {
-    transform: translateY(260px);
-    opacity: 0;
-  }
-}
-
-/* Thanh tưới cạnh ảnh trong cửa sổ xem chi tiết */
-.ws-modal-water-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.65rem;
-  padding: 0.55rem 0.75rem;
-  border-radius: 10px;
-  background: #f0fdfa;
-  border: 1px solid #99f6e4;
-  font-size: 0.84rem;
-  color: #0f172a;
-}/* === TƯỚI NƯỚC TƯƠNG TÁC NGAY TRÊN CẠNH ẢNH TỪNG LOÀI NẤM === */
-(function initImageWateringControls() {
-  const grid = document.getElementById("mushroomGrid");
-  const mImg = document.getElementById("modalImg");
-  const mContent = document.getElementById("modalContent");
-  if (!grid || typeof mushrooms === "undefined") return;
-
-  // Cấu hình lượng nước & độ ẩm tối ưu riêng cho 12 loài nấm
-  const WATER_CFG = {
-    1:  { baseMl: 320, minHum: 70, maxHum: 85 },
-    2:  { baseMl: 450, minHum: 55, maxHum: 70 },
-    3:  { baseMl: 280, minHum: 85, maxHum: 95 },
-    4:  { baseMl: 240, minHum: 85, maxHum: 98 },
-    5:  { baseMl: 300, minHum: 60, maxHum: 80 },
-    6:  { baseMl: 340, minHum: 80, maxHum: 90 },
-    7:  { baseMl: 260, minHum: 75, maxHum: 85 },
-    8:  { baseMl: 420, minHum: 80, maxHum: 90 },
-    9:  { baseMl: 250, minHum: 75, maxHum: 90 },
-    10: { baseMl: 270, minHum: 65, maxHum: 75 },
-    11: { baseMl: 310, minHum: 85, maxHum: 92 },
-    12: { baseMl: 330, minHum: 70, maxHum: 85 }
-  };
-
-  const SEASONS = {
-    spring: { name: "Xuân", factor: 1.0, evap: 1.0 },
-    summer: { name: "Hạ", factor: 1.38, evap: 1.45 },
-    autumn: { name: "Thu", factor: 0.92, evap: 0.9 },
-    winter: { name: "Đông", factor: 0.62, evap: 0.6 }
-  };
-
-  // Lưu độ ẩm hiện tại của từng loài để giữ nguyên khi lọc/tìm kiếm
-  const humidityState = {};
-  mushrooms.forEach((m) => {
-    const cfg = WATER_CFG[m.id] || { minHum: 70 };
-    humidityState[m.id] = Math.max(35, cfg.minHum - 12);
-  });
-
-  let autoMode = true;
-  let season = "spring";
-  let minutes = 420;
-  const busyMap = {};
-
-  function syncNow() {
-    const now = new Date();
-    const month = now.getMonth() + 1;
-    if (month >= 3 && month <= 5) season = "spring";
-    else if (month >= 6 && month <= 8) season = "summer";
-    else if (month >= 9 && month <= 11) season = "autumn";
-    else season = "winter";
-
-    const m = now.getHours() * 60 + now.getMinutes();
-    minutes = Math.min(1410, Math.round(m / 30) * 30);
-  }
-
-  function getTimeFactor(mins, speciesId) {
-    const h = mins / 60;
-    if (h >= 5 && h < 9) return { label: "Sáng sớm", factor: 1.0 };
-    if (h >= 9 && h < 16) return { label: "Trưa nắng", factor: season === "summer" ? 0.75 : 0.88 };
-    if (h >= 16 && h < 19) return { label: "Chiều mát", factor: 0.95 };
-    return { label: "Ban đêm", factor: speciesId === 3 ? 0.9 : 0.65 };
-  }
-
-  function formatTime(mins) {
-    const hh = String(Math.floor(mins / 60)).padStart(2, "0");
-    const mm = String(mins % 60).padStart(2, "0");
-    return `${hh}:${mm}`;
-  }
-
-  function calcWaterMl(speciesId) {
-    const cfg = WATER_CFG[speciesId] || { baseMl: 300, minHum: 70, maxHum: 85 };
-    const hum = humidityState[speciesId] ?? 60;
-    const sFactor = SEASONS[season].factor;
-    const tFactor = getTimeFactor(minutes, speciesId).factor;
-
-    let hFactor = 1.0;
-    if (hum >= cfg.maxHum) hFactor = 0.15;
-    else if (hum >= cfg.minHum) hFactor = 0.65;
-    else if (hum < cfg.minHum - 15) hFactor = 1.25;
-
-    return Math.max(30, Math.round((cfg.baseMl * sFactor * tFactor * hFactor) / 10) * 10);
-  }
-
-  // Tạo thanh chỉnh Mùa & Giờ gọn ngay phía trên lưới ảnh #mushroomGrid
-  const toolbar = document.createElement("div");
-  toolbar.className = "ws-toolbar";
-  toolbar.innerHTML = `
-    <div class="ws-tb-group">
-      <label class="ws-tb-auto">
-        <input type="checkbox" id="wsQuickAuto" checked />
-        <span>Tự động theo mùa &amp; giờ thực</span>
-      </label>
-    </div>
-    <div class="ws-tb-group">
-      <button type="button" class="ws-tb-season" data-s="spring">🌸 Xuân</button>
-      <button type="button" class="ws-tb-season" data-s="summer">☀️ Hạ</button>
-      <button type="button" class="ws-tb-season" data-s="autumn">🍂 Thu</button>
-      <button type="button" class="ws-tb-season" data-s="winter">❄️ Đông</button>
-    </div>
-    <div class="ws-tb-time">
-      <span id="wsQuickTimeLabel">07:00 • Sáng sớm</span>
-      <input type="range" id="wsQuickTimeRange" min="0" max="1410" step="30" value="420" />
-    </div>
-  `;
-  grid.parentNode.insertBefore(toolbar, grid);
-
-  const autoChk = toolbar.querySelector("#wsQuickAuto");
-  const seasonBtns = toolbar.querySelectorAll(".ws-tb-season");
-  const timeRange = toolbar.querySelector("#wsQuickTimeRange");
-  const timeLabel = toolbar.querySelector("#wsQuickTimeLabel");
-
-  function rainOnElement(container, left, top, width, height) {
-    const rainBox = document.createElement("div");
-    rainBox.className = "ws-photo-rain";
-    rainBox.style.left = `${left}px`;
-    rainBox.style.top = `${top}px`;
-    rainBox.style.width = `${width}px`;
-    rainBox.style.height = `${height}px`;
-    container.appendChild(rainBox);
-
-    for (let i = 0; i < 14; i++) {
-      setTimeout(() => {
-        const drop = document.createElement("span");
-        drop.className = "ws-raindrop";
-        drop.style.left = `${Math.random() * 95}%`;
-        rainBox.appendChild(drop);
-      }, i * 55);
-    }
-    setTimeout(() => rainBox.remove(), 1500);
-  }
-
-  function triggerWater(speciesId, onTick, onDone, rainHost, imgEl) {
-    if (busyMap[speciesId]) return;
-    busyMap[speciesId] = true;
-    const ml = calcWaterMl(speciesId);
-    const startHum = humidityState[speciesId];
-    const targetHum = Math.min(98, startHum + Math.max(5, Math.round(ml / 16)));
-    const steps = 12;
-    const delta = (targetHum - startHum) / steps;
-    let count = 0;
-
-    if (rainHost && imgEl) {
-      rainOnElement(rainHost, imgEl.offsetLeft, imgEl.offsetTop, imgEl.offsetWidth, imgEl.offsetHeight);
-    }
-
-    const timer = setInterval(() => {
-      count++;
-      humidityState[speciesId] = Math.min(98, humidityState[speciesId] + delta);
-      if (onTick) onTick();
-      if (count >= steps) {
-        clearInterval(timer);
-        busyMap[speciesId] = false;
-        if (onDone) onDone(ml);
-      }
-    }, 80);
-  }
-
-  function decorateCards() {
-    if (autoMode) syncNow();
-
-    seasonBtns.forEach((b) => {
-      b.classList.toggle("active", b.dataset.s === season);
-      b.disabled = autoMode;
-    });
-    timeRange.value = minutes;
-    timeRange.disabled = autoMode;
-    timeLabel.textContent = `${formatTime(minutes)} • ${getTimeFactor(minutes, 1).label}`;
-
-    Array.from(grid.children).forEach((card) => {
-      const img = card.querySelector("img");
-      if (!img) return;
-
-      // Tìm đúng loài nấm của thẻ này
-      const text = card.textContent || "";
-      const item = mushrooms.find((m) => text.includes(m.viName));
-      if (!item) return;
-
-      if (getComputedStyle(card).position === "static") {
-        card.style.position = "relative";
-      }
-
-      let bar = card.querySelector(".ws-img-overlay-bar");
-      if (!bar) {
-        bar = document.createElement("div");
-        bar.className = "ws-img-overlay-bar";
-        bar.innerHTML = `
-          <div class="ws-hum-pill">
-            <span>💧</span>
-            <span class="ws-hum-num"></span>
-            <div class="ws-mini-track"><div class="ws-mini-fill"></div></div>
-          </div>
-          <div class="ws-img-actions">
-            <button type="button" class="ws-quick-water-btn"></button>
-            <button type="button" class="ws-quick-dry-btn" title="Mô phỏng khô hạn (-15%)">☀️</button>
-          </div>
-        `;
-        card.appendChild(bar);
-
-        const waterBtn = bar.querySelector(".ws-quick-water-btn");
-        const dryBtn = bar.querySelector(".ws-quick-dry-btn");
-
-        // Chặn sự kiện click lan ra thẻ (tránh mở nhầm modal khi chỉ muốn tưới)
-        bar.addEventListener("click", (e) => e.stopPropagation());
-
-        waterBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          e.preventDefault();
-          waterBtn.disabled = true;
-          triggerWater(
-            item.id,
-            () => updateCardBar(bar, item.id),
-            (ml) => {
-              waterBtn.disabled = false;
-              waterBtn.textContent = `✅ +${ml}ml`;
-              setTimeout(() => updateCardBar(bar, item.id), 1400);
-              updateModalBar();
-            },
-            card,
-            img
-          );
-        });
-
-        dryBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          e.preventDefault();
-          if (busyMap[item.id]) return;
-          const loss = Math.round(14 * SEASONS[season].evap);
-          humidityState[item.id] = Math.max(15, humidityState[item.id] - loss);
-          updateCardBar(bar, item.id);
-          updateModalBar();
-        });
-
-        const positionBar = () => {
-          if (!img.offsetHeight) return;
-          bar.style.left = `${img.offsetLeft + 8}px`;
-          bar.style.width = `${Math.max(160, img.offsetWidth - 16)}px`;
-          bar.style.top = `${Math.max(8, img.offsetTop + img.offsetHeight - 44)}px`;
-        };
-        img.addEventListener("load", positionBar);
-        window.addEventListener("resize", positionBar);
-        requestAnimationFrame(positionBar);
-      }
-
-      updateCardBar(bar, item.id);
-    });
-  }
-
-  function updateCardBar(bar, speciesId) {
-    const cfg = WATER_CFG[speciesId] || { minHum: 70, maxHum: 85 };
-    const hum = Math.round(humidityState[speciesId]);
-    const ml = calcWaterMl(speciesId);
-
-    bar.querySelector(".ws-hum-num").textContent = `${hum}%`;
-    bar.querySelector(".ws-mini-fill").style.width = `${hum}%`;
-
-    const wBtn = bar.querySelector(".ws-quick-water-btn");
-    if (!wBtn.disabled) {
-      wBtn.textContent = hum >= cfg.maxHum ? `💧 Đủ ẩm (${ml}ml)` : `🚿 Tưới ${ml}ml`;
-      wBtn.title = `Mùa ${SEASONS[season].name} • ${getTimeFactor(minutes, speciesId).label} (Ngưỡng ${cfg.minHum}-${cfg.maxHum}%)`;
-    }
-  }
-
-  // Gắn luôn thanh tưới cạnh ảnh trong cửa sổ xem chi tiết (#modalImg)
-  function updateModalBar() {
-    if (!mImg || !mContent) return;
-    const titleEl = mContent.querySelector("h3");
-    if (!titleEl) return;
-    const item = mushrooms.find((m) => m.viName === titleEl.textContent.trim());
-    if (!item) return;
-
-    let mBar = mImg.parentElement.querySelector(".ws-modal-water-bar");
-    if (!mBar) {
-      mBar = document.createElement("div");
-      mBar.className = "ws-modal-water-bar";
-      mImg.insertAdjacentElement("afterend", mBar);
-    }
-    const hum = Math.round(humidityState[item.id]);
-    const ml = calcWaterMl(item.id);
-    mBar.innerHTML = `
-      <span>💧 Độ ẩm: <strong>${hum}%</strong> • Mùa ${SEASONS[season].name}</span>
-      <button type="button" class="ws-quick-water-btn" id="wsModalWaterBtn">🚿 Tưới ngay (${ml} ml)</button>
-    `;
-    const btn = mBar.querySelector("#wsModalWaterBtn");
-    btn.addEventListener("click", () => {
-      btn.disabled = true;
-      triggerWater(
-        item.id,
-        () => {
-          decorateCards();
-        },
-        () => {
-          btn.disabled = false;
-          updateModalBar();
-          decorateCards();
-        },
-        mImg.parentElement,
-        mImg
-      );
-    });
-  }
-
-  autoChk.addEventListener("change", () => {
-    autoMode = autoChk.checked;
-    decorateCards();
-    updateModalBar();
-  });
-
-  seasonBtns.forEach((b) => {
-    b.addEventListener("click", () => {
-      if (autoMode) return;
-      season = b.dataset.s;
-      decorateCards();
-      updateModalBar();
-    });
-  });
-
-  timeRange.addEventListener("input", (e) => {
-    if (autoMode) return;
-    minutes = Number(e.target.value);
-    decorateCards();
-    updateModalBar();
-  });
-
-  // Tự động gắn lại nút trên ảnh mỗi khi tìm kiếm hoặc lọc danh mục
-  new MutationObserver(() => decorateCards()).observe(grid, { childList: true });
-  if (mContent) {
-    new MutationObserver(() => updateModalBar()).observe(mContent, { childList: true });
-  }
-
-  setInterval(() => {
-    if (autoMode) {
-      decorateCards();
-      updateModalBar();
-    }
-  }, 60000);
-
-  decorateCards();
-})();
